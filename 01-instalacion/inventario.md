@@ -13,6 +13,7 @@ Actualizado el 2026-12-08 con `gentle-shell --version --json`, `gentle-shell set
 | OpenCode | `~/.opencode/bin/opencode` | Runtime del agente (entorno principal) |
 | Cursor | 3.27.22 — `/usr/bin/cursor` | Editor con Agent (segundo entorno) |
 | Gentle Shell | 5.1.0 — `~/.local/share/pnpm/bin/gentle-shell`; home `~/.gentle-shell/agent` | TUI del producto: workspace agéntico (Pi 1.8.0) |
+| Gentle Shell app (GPUI) | 0.1.35 — `~/.local/opt/gentle-shell-gpui-0.1.35/gentle-shell-gpui` | App de escritorio (Rust + GPUI); server propio |
 | Claude Code | `~/.local/bin/claude` | Runtime alternativo |
 | Engram | `~/.local/bin/engram` | Memoria persistente entre sesiones |
 | CodeGraph | `~/.local/bin/codebase-memory-mcp` | Grafo de conocimiento del código |
@@ -56,7 +57,6 @@ Notas de Cursor:
 
 | Componente | Comando | Prioridad |
 |---|---|---|
-| Gentle Shell app (GPUI) | Release `gentle-shell-gpui` para Linux x86_64 (ver `04-guia/08-gentle-shell-desktop.md`) | Alta — objetivo |
 | Engram Cloud | `engram cloud` (configurar servidor) | Media |
 | ripgrep, fd, fzf, bat | `sudo apt install ripgrep fd-find fzf bat` | Media |
 | Pi (standalone) | `curl -fsSL https://pi.dev/install.sh \| sh` | Baja — viene con Gentle Shell |
@@ -66,7 +66,7 @@ Notas:
 - El paquete de Gentle Shell todavía se llama `gentle-pi`; el producto se renombró a `gentle-shell`.
 - Gentle Shell usa un home propio en `~/.gentle-shell/agent`. No toca `~/.pi` salvo que uses `--link`.
 - `gentle-shell desktop` instala **Herdr** con mods de Gentle Shell. La app del video es **`gentle-shell-gpui`**, un release aparte. No confundirlos.
-- La app GPUI necesita Node ≥ 22.19 (hay v24.22.3), WebKitGTK 4.1 (presente) y Git. Tailscale no está instalado: solo hace falta para acceso remoto.
+- La app GPUI está instalada en `~/.local/opt/gentle-shell-gpui-0.1.35` y abierta el 2026-12-08; setup inicial 4/4 (Node v24.22.3, Gentle Shell 5.1.0, companion Gentle AI 5.1.0, provider `opencode-go`). Falta agregar el entry del menú. Requisitos: Node ≥ 22.19, WebKitGTK 4.1 y Git. Tailscale no está instalado: solo hace falta para acceso remoto.
 - En Debian/Ubuntu el binario de `fd-find` se llama `fdfind`.
 
 ## No hace falta para el flujo del agente

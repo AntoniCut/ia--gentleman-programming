@@ -49,7 +49,7 @@ Cuatro razones concretas, ninguna es culpa tuya:
 | **Gentle AI** | El ecosistema completo / la marca | — |
 | **gentle-ai** | El CLI que instala y sincroniza todo. Lo que corre `doctor`, `review`, `sync` | ✅ instalado, 4.4.0 |
 | **Gentle Shell** | El producto TUI: workspace agéntico. Antes se llamaba "Gentle Pi" | ✅ instalado, 5.1.0 (setup ok) |
-| **Gentle Shell app (GPUI)** | La app de escritorio nativa (Rust + GPUI) con server propio y acceso remoto. La del video | ❌ falta (objetivo) |
+| **Gentle Shell app (GPUI)** | La app de escritorio nativa (Rust + GPUI) con server propio y acceso remoto. La del video | 🟡 instalada, 0.1.35 (setup inicial pendiente) |
 | **gentle-pi** | Nombre viejo del producto Y nombre **actual** del paquete npm/repo | ✅ (paquete de Gentle Shell) |
 | **Pi** | Harness minimalista (pi.dev). No es un modelo. Es el motor | ✅ 1.8.0 (viene con Gentle Shell) |
 | **OpenCode** | Runtime de agente. El entorno principal | ✅ instalado |

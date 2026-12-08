@@ -178,11 +178,13 @@ Documentación oficial: <https://github.com/Gentleman-Programming/gentle-shell-g
 
 ## Checklist para esta máquina
 
+Estado al 2026-12-08: instalada en `~/.local/opt/gentle-shell-gpui-0.1.35`, abierta y con el server corriendo. Setup inicial 4/4 (Node 24.22.3, Gentle Shell 5.1.0, companion Gentle AI 5.1.0, provider `opencode-go`). Falta el entry del menú.
+
 - [x] TUI 5.1.0 instalada y `setup --check` ok
 - [x] Node v24.22.3
 - [x] WebKitGTK 4.1
-- [ ] Descargar `gentle-shell-gpui-0.1.35-linux-x86_64.tar.gz`
-- [ ] Verificar SHA-256
-- [ ] Ejecutar la app y completar el setup
+- [x] Descargar `gentle-shell-gpui-0.1.35-linux-x86_64.tar.gz` y verificar SHA-256
+- [x] Extraer en `~/.local/opt/gentle-shell-gpui-0.1.35` y abrir la app
+- [x] Completar el setup inicial en la ventana
 - [ ] `Ctrl+K` → **Install desktop entry**
 - [ ] (Opcional) Tailscale + `gentle-shell-server` + teléfono
