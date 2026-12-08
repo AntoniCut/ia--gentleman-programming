@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 5 — Models and profiles</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 5 — Models and profiles</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>Pick the model for the main agent and for each kind of subagent, and save the mix as a profile.
+Try: <code>/gentle:profiles</code></p>
+</blockquote>
+<h2>Dos niveles, no uno</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Quién</th>
+<th>Qué necesita</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agente principal</strong></td>
+<td>El orquestador del hilo</td>
+<td>Contexto largo y criterio. Sostiene toda la conversación, decide tamaños y rutea</td>
+</tr>
+<tr>
+<td><strong>Cada tipo de subagente</strong></td>
+<td>Explorador, worker, verificador</td>
+<td>Un perfil distinto según lo que hace</td>
+</tr>
+</tbody></table></div>
+<p>Elegir un solo modelo para todo es la omisión más común, y se paga.</p>
+<h2>Qué modelo conviene a cada rol</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Perfil de uso</th>
+<th>Modelo razonable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Explorador</strong></td>
+<td>Lee mucho, devuelve poco (unos dos mil tokens con evidencia <code>path:line</code>)</td>
+<td>Rápido y barato</td>
+</tr>
+<tr>
+<td><strong>Worker</strong></td>
+<td>Escribe código de verdad, en volumen</td>
+<td>Bueno en código</td>
+</tr>
+<tr>
+<td><strong>Verificador</strong></td>
+<td>Juzga si el trabajo cumple</td>
+<td>Fuerte. Acá no se escatima</td>
+</tr>
+</tbody></table></div>
+<p>El motivo del verificador: un verificador flojo te da un &quot;está bien&quot; falso, y te enterás en producción, no en la review.</p>
+<h2>Qué es un profile</h2>
+<p>La mezcla guardada con nombre. Guardás &quot;orquestador fuerte + explorador barato + worker bueno + verificador fuerte&quot; y lo reusás sin volver a configurarlo cada vez.</p>
+<pre><code class="language-text">/gentle:profiles
+</code></pre>
+<h2>La trampa</h2>
+<p>Poner el modelo más barato en el agente principal para ahorrar. Lo pagás en ruteo mal hecho: delegaciones que no hacían falta, tareas grandes tratadas como chicas, verificación salteada. Eso cuesta más que el ahorro.</p>
+<h2>Cuándo importa de verdad</h2>
+<p>Solo cuando <strong>hay delegación real</strong>. No se delega por cantidad de archivos ni porque la tarea sea &quot;grande&quot;: se delega cuando se cumple una condición concreta. Si no se cumple, el trabajo se hace inline y el profile de subagentes ni se toca.</p>
+<p>Las condiciones están en <code>paso-06-subagentes.md</code> y, en detalle, en <code>09-subagentes.md</code>.</p>
+<hr>
+<p>Anterior: <code>paso-04-keymaps.md</code> · Siguiente: <code>paso-06-subagentes.md</code></p>
+
+  </main>
+</body>
+</html>

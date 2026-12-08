@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 8 — Background jobs</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 8 — Background jobs</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>Long commands such as builds or test suites run in the background while you keep talking to the agent.
+Try: <code>/gentle:jobs</code> · <code>ctrl+shift+j</code></p>
+</blockquote>
+<h2>El problema que resuelve</h2>
+<p>Un <code>npm run build</code> tarda tres minutos. Una suite completa, seis. Una migración con tests de integración, lo que tarde. Si el agente se queda esperando de forma síncrona, la sesión se congela: no podés preguntar nada, no podés corregir el rumbo, no podés frenarlo a mitad.</p>
+<p>Un job en background desacopla esas dos cosas. El comando corre en su proceso, el agente recupera el control, y <strong>el resultado llega solo cuando termina</strong>.</p>
+<h2>Cuándo va en background y cuándo no</h2>
+<p>La división no es de gusto:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo de comando</th>
+<th>Dónde corre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local, finito, determinístico, probable que termine en segundos (<code>git status</code>, un test puntual, un <code>grep</code>)</td>
+<td>Síncrono, con timeout explícito</td>
+</tr>
+<tr>
+<td>Largo o de duración desconocida (builds, suites completas, CI)</td>
+<td>Background</td>
+</tr>
+<tr>
+<td>Esperas externas (una API que levanta, un deploy, un servidor)</td>
+<td>Background</td>
+</tr>
+<tr>
+<td>Servidores de desarrollo</td>
+<td>Background</td>
+</tr>
+</tbody></table></div>
+<p>Un timeout síncrono <strong>no se reintenta igual</strong>. Se diagnostica la causa: si es duración, el mismo comando va a background; si es otra cosa, se arregla y se vuelve a correr.</p>
+<h2>Cómo funciona el ciclo</h2>
+<pre><code class="language-text">1. Se lanza el comando y vuelve un id al instante
+2. La sesión sigue libre: podés hablar, pedir otra cosa, revisar
+3. Al terminar, llega un aviso automático con el código de salida y el final del log
+</code></pre>
+<p>Ese aviso es lo importante: <strong>no hay que preguntar si terminó</strong>. No se hace polling ni se duerme esperando. El aviso despierta el turno y el trabajo sigue solo.</p>
+<p>Por eso la regla que vas a ver en el uso real: si el agente promete un reporte, es porque ya hay trabajo corriendo que lo va a despertar. Si no, es una promesa al aire.</p>
+<h2>Job listo para terminar vs monitor</h2>
+<p>Hay dos maneras de seguir un job, y sirven para cosas distintas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Forma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Querés <strong>un resultado</strong> cuando termine</td>
+<td>Job con aviso de salida</td>
+</tr>
+<tr>
+<td>Querés <strong>reaccionar a cada línea</strong> mientras corre (un log de errores, un CI que va reportando checks)</td>
+<td>Monitor en streaming</td>
+</tr>
+</tbody></table></div>
+<p>El monitor emite cada línea como evento mientras el proceso vive, así que se usa filtrando la salida — un <code>grep</code> en el pipe — o te inunda.</p>
+<h2>Los límites</h2>
+<ul>
+<li>Hay un tope de jobs simultáneos (25). Si se llena, algo quedó colgado.</li>
+<li>Un job se puede <strong>frenar</strong>, y eso mata todo el árbol de procesos, no solo el padre.</li>
+<li>La salida larga se trunca en pantalla pero queda en un archivo, y se lee de ahí. Nada de <code>cat</code> completo en el hilo.</li>
+<li>Un job frenado no emite aviso de salida. Si frenás algo, no esperes notificación: ya sabés que no va a llegar.</li>
+</ul>
+<h2>Por qué te importa a vos</h2>
+<p>Porque te devuelve el control. La diferencia práctica es esta:</p>
+<ul>
+<li><strong>Sin background:</strong> pedís un cambio, corren los tests, la app se queda pensando, y volvés cuando termina.</li>
+<li><strong>Con background:</strong> pedís el cambio, los tests arrancan, y mientras tanto podés leer otro archivo, pedir la documentación o simplemente decidir que no, que vaya para otro lado.</li>
+</ul>
+<h2>Los comandos</h2>
+<pre><code class="language-text">/gentle:jobs
+ctrl+shift+j
+</code></pre>
+<p>Como con los atajos anteriores: si <code>ctrl+shift+j</code> no responde, la fuente de verdad es <code>Customize → Keymaps</code> (paso 4).</p>
+<hr>
+<p>Anterior: <code>paso-07-task-list.md</code> · Siguiente: <code>paso-09-changes.md</code></p>
+
+  </main>
+</body>
+</html>

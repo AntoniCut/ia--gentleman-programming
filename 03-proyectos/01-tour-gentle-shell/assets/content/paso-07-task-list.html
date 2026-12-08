@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 7 — Task list</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 7 — Task list</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>For larger work the agent keeps a visible task list and updates it as each task starts and finishes.
+Try: <code>ctrl+shift+t</code></p>
+</blockquote>
+<p>Este es el paso que te permite auditar si el agente realmente hizo lo que dijo que hizo.</p>
+<h2>Cuándo aparece y cuándo no</h2>
+<p>Si aparece una lista por todo, la lista deja de significar nada. Por eso la distinción:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tamaño</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Chica</strong> — entendida, riesgo contenido, resumible desde el diff</td>
+<td>No hay lista. Se hace y se reporta</td>
+</tr>
+<tr>
+<td><strong>Grande</strong></td>
+<td>Lista visible + documento de feature en disco</td>
+</tr>
+</tbody></table></div>
+<p>El criterio de &quot;chica&quot; no es la cantidad de archivos ni de tests. Es: si alguien pudiera terminar el trabajo con tu pedido original y el <code>git diff</code>, es chica.</p>
+<h2>Qué se crea antes de la primera línea de código</h2>
+<p>Para trabajo grande, tres cosas y en ese orden:</p>
+<ol>
+<li><strong><code>odd/tasks/&lt;feature&gt;.md</code></strong> — el documento que leen los subagentes.</li>
+<li><strong>El espejo en memoria</strong> (<code>odd/&lt;feature&gt;/tasks</code> en Engram), para que sobreviva a la sesión.</li>
+<li><strong>La lista visible</strong> en la UI, proyectada desde ese documento.</li>
+</ol>
+<p>Nada de esto se hace después. Se hace antes de tocar el código. Si te aparece una lista a mitad del trabajo, algo se hizo mal.</p>
+<h2>El documento</h2>
+<pre><code class="language-text">encabezado de 2-3 líneas
+## Specs    → requisitos numerados S1, S2, S3... con tus palabras textuales
+## Tasks    → una línea por tarea: ID, S# que cubre, ruta, commit
+## Log      → L1 = tu pedido original, literal. Después, las correcciones
+</code></pre>
+<p>Dos reglas que no son cosméticas:</p>
+<ul>
+<li><strong>Los <code>S#</code> citan tus palabras textuales.</strong> No se parafrasean ni se agregan requisitos que no pediste. Un subagente que lee el documento lee tu pedido, no la interpretación de otro.</li>
+<li><strong>El <code>## Log</code> es append-only.</strong> Si cambiás un requisito, se agrega tu frase literal, se reescriben solo los <code>S#</code> afectados y se reabre solo la tarea que corresponde.</li>
+</ul>
+<h2>Cómo se mantiene la lista</h2>
+<p>Estas reglas son lo que la vuelve confiable:</p>
+<ul>
+<li>Una tarea se marca <strong>en curso antes</strong> de empezar y <strong>terminada justo después</strong>. Nunca dos en curso a la vez.</li>
+<li>Cuando el plan cambia, se reescribe la lista completa. No se parchea.</li>
+<li>Una tarea <strong>bloqueada</strong> espera algo fuera de la lista: una persona, un permiso, otra autorización. Una dependencia dentro de la lista no es bloqueo, es orden.</li>
+<li>Una tarea que el plan volvió obsoleta se marca <strong>descartada</strong>, no terminada. Descartada no cuenta como abierta y no ensucia el conteo.</li>
+<li><strong>No se marca terminado con tests en rojo.</strong> Ese es el punto entero.</li>
+</ul>
+<h2>Para qué te sirve a vos</h2>
+<ol>
+<li><strong>Ver el avance sin leer el diff.</strong> La lista se actualiza en vivo.</li>
+<li><strong>Cortar a tiempo.</strong> Si va para el lado equivocado en la tarea 2, lo frenás antes de la 6.</li>
+<li><strong>Pedir cuentas.</strong> Cada tarea terminada tiene que tener un commit que la contenga como evidencia. Si dice <code>done</code> y no hay commit, no está hecha.</li>
+</ol>
+<h2>El atajo</h2>
+<p>El tour sugiere <code>ctrl+shift+t</code>. Si no responde, verificá en <code>Customize → Keymaps</code> (paso 4). El texto del tour ya fue impreciso con <code>alt+k</code>.</p>
+<hr>
+<p>Anterior: <code>paso-06-subagentes.md</code> · Siguiente: <code>paso-08-background-jobs.md</code></p>
+
+  </main>
+</body>
+</html>

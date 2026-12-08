@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 4 — Keymaps</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 4 — Keymaps</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>Customize → Keymaps lists every shortcut: press Enter on one and then the new key. Changes apply after <code>/reload</code>.
+Try: <code>/gentle:customize</code></p>
+</blockquote>
+<h2>Qué hay ahí</h2>
+<p>Un editor de atajos completo. Lista <strong>todos</strong> los shortcuts que existen, no solo los que la documentación menciona. Es la fuente de verdad: si querés saber qué tecla hace algo, se mira acá y no en un archivo.</p>
+<h2>Cómo se reasigna</h2>
+<ol>
+<li>Abrí <code>Customize → Keymaps</code>.</li>
+<li>Te parás en un comando y apretás <code>Enter</code>. Queda esperando una tecla.</li>
+<li>Apretás la combinación nueva.</li>
+<li>Corrés <code>/reload</code>. <strong>Sin esto, el cambio no toma efecto.</strong></li>
+</ol>
+<pre><code class="language-text">/gentle:customize
+</code></pre>
+<h2>Usarlo como diagnóstico</h2>
+<p>El editor sirve también para averiguar si un atajo que no funciona es culpa de la app o del sistema:</p>
+<ol>
+<li>Elegí cualquier comando que no uses y apretá <code>Enter</code>.</li>
+<li>Apretá la combinación que no te responde.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>La app muestra la tecla</td>
+<td>El binding interno está pisado o mal. Reasigná y <code>/reload</code></td>
+</tr>
+<tr>
+<td>No pasa nada</td>
+<td>La tecla no está llegando a la ventana. Es la capa de entrada, y ningún keymap lo arregla</td>
+</tr>
+</tbody></table></div>
+<p>Si es el segundo caso, probá <code>Alt</code> con una letra bien distinta. Si tampoco entra, se confirma que es la capa de entrada (en Ubuntu con Wayland, IBus puede interceptar antes del compositor) y no esa tecla puntual.</p>
+<h2>El formato de las teclas</h2>
+<p>Los modificadores son <code>cmd</code>, <code>ctrl</code>, <code>alt</code>, <code>shift</code>, <code>fn</code>, y se unen a la tecla con <code>-</code>:</p>
+<pre><code class="language-text">ctrl-alt-k        paleta de comandos (Linux)
+cmd-k             paleta de comandos (macOS)
+ctrl-alt-shift-e  combinación de cuatro teclas
+</code></pre>
+<p><code>cmd</code> es el modificador de macOS; en Linux/Windows el equivalente práctico es <code>ctrl</code>, pero no es una traducción automática: los atajos tienen valor propio por plataforma. En la tabla de keys de la app vas a ver las dos variantes listadas juntas justamente por eso.</p>
+<h2>Nota</h2>
+<p><code>alt+k</code> (lo que dice el paso 3 del tour) no es el binding de Linux. El atajo real de la paleta en Linux es <code>ctrl+alt+k</code>. Está explicado en <code>paso-03-paleta-de-comandos.md</code>.</p>
+<hr>
+<p>Anterior: <code>paso-03-paleta-de-comandos.md</code> · Siguiente: <code>paso-05-modelos-y-perfiles.md</code></p>
+
+  </main>
+</body>
+</html>

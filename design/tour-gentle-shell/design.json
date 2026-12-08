@@ -1,0 +1,27 @@
+{
+  "title": "Índice visual del tour de Gentle Shell",
+  "brief": "Índice visual del tour de 18 pasos de Gentle Shell, con estado de documentación y acceso a cada capítulo",
+  "artboards": [
+    {
+      "file": "01-tablero-de-avance.html",
+      "title": "Tablero de avance",
+      "tradeoff": "Gana lectura instantánea del avance y acceso denso por estado; pierde la sensación de recorrido secuencial.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-ruta-en-tres-tramos.html",
+      "title": "Ruta en tres tramos",
+      "tradeoff": "Gana orientación dentro del recorrido y hace destacar el próximo paso; pierde compacidad y exige más recorrido visual.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-buscador-de-capitulos.html",
+      "title": "Buscador de capítulos",
+      "tradeoff": "Gana recuperación rápida por búsqueda y filtros con estados claros; pierde visibilidad simultánea de los 18 pasos en pantallas compactas.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <title>Ruta con búsqueda · Tour de Gentle Shell</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#buscador">Saltar al buscador</a>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Gentle Shell · 18 paradas</p>
+        <h1>El tour, a tu manera</h1>
+        <p class="lede">Seguí la ruta en orden o encontrá un capítulo por número, título, descripción o archivo. Los filtros acotan los tres tramos sin cambiar el avance total.</p>
+      </div>
+      <section class="progress-card" aria-label="Avance de la documentación">
+        <div class="progress-number">10<small>/18</small></div>
+        <div class="progress-copy"><strong>10 documentados</strong> · 8 pendientes · 56%</div>
+        <progress value="10" max="18" aria-label="10 de 18 pasos documentados">10 de 18</progress>
+        <div class="next-callout">Próximo: 11 · Voice — pendiente, sin archivo</div>
+      </section>
+    </header>
+
+    <main>
+      <section id="buscador" class="catalog" aria-label="Buscar y filtrar el tour">
+        <div class="controls">
+          <div class="search-field" role="search">
+            <label for="search">Buscá en los 18 pasos</label>
+            <div class="search-wrap">
+              <svg width="19" height="19" viewBox="0 0 19 19" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12 12 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="search" type="search" placeholder="Ej.: 03, keymaps o paso-10" autocomplete="off" aria-keyshortcuts="/ Control+K" aria-controls="ruta">
+              <span class="shortcut" aria-hidden="true"><kbd>/</kbd><span>o</span><kbd>Ctrl+K</kbd></span>
+            </div>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar por estado">
+            <button type="button" data-filter="todos" aria-pressed="true" aria-controls="ruta">Todos 18</button>
+            <button type="button" data-filter="documentado" aria-pressed="false" aria-controls="ruta">Documentados 10</button>
+            <button type="button" data-filter="pendiente" aria-pressed="false" aria-controls="ruta">Pendientes 8</button>
+          </div>
+        </div>
+        <div class="results-meta"><span id="result-count" role="status" aria-live="polite">18 pasos visibles en 3 tramos</span><span>Orden del tour · del 1 al 18</span></div>
+
+        <div id="results" class="results" tabindex="0" role="region" aria-label="Pasos del tour, lista desplazable">
+          <div id="ruta" class="route" aria-label="Ruta de los 18 pasos">
+            <section class="leg" aria-labelledby="tramo-1">
+              <h2 id="tramo-1">Pasos 1–6</h2>
+              <ol class="steps">
+                <li class="step" data-status="documentado" data-search="01 1 Welcome to Gentle Shell el marco harness no chatbot paso-01-welcome.md"><a class="card" href="assets/content/paso-01-welcome.html"><span class="card-top"><span class="number">01</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Welcome to Gentle Shell</strong><span class="description">el marco: harness, no chatbot</span><code class="filename">paso-01-welcome.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="02 2 The prompt lenguaje natural comandos con / Esc como límite paso-02-el-prompt.md"><a class="card" href="assets/content/paso-02-el-prompt.html"><span class="card-top"><span class="number">02</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">The prompt</strong><span class="description">lenguaje natural, comandos con <code>/</code>, <code>Esc</code> como límite</span><code class="filename">paso-02-el-prompt.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="03 3 Command palette el overlay de comandos y su atajo real en Linux ctrl+alt+k paso-03-paleta-de-comandos.md"><a class="card" href="assets/content/paso-03-paleta-de-comandos.html"><span class="card-top"><span class="number">03</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Command palette</strong><span class="description">el overlay de comandos y su atajo real en Linux (<code>ctrl+alt+k</code>)</span><code class="filename">paso-03-paleta-de-comandos.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="04 4 Keymaps reasignar atajos y usarlos como diagnóstico paso-04-keymaps.md"><a class="card" href="assets/content/paso-04-keymaps.html"><span class="card-top"><span class="number">04</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Keymaps</strong><span class="description">reasignar atajos y usarlos como diagnóstico</span><code class="filename">paso-04-keymaps.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="05 5 Models and profiles modelo del orquestador y de cada rol paso-05-modelos-y-perfiles.md"><a class="card" href="assets/content/paso-05-modelos-y-perfiles.html"><span class="card-top"><span class="number">05</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Models and profiles</strong><span class="description">modelo del orquestador y de cada rol</span><code class="filename">paso-05-modelos-y-perfiles.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="06 6 Subagents procesos aparte cuándo se disparan y su límite duro paso-06-subagentes.md"><a class="card" href="assets/content/paso-06-subagentes.html"><span class="card-top"><span class="number">06</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Subagents</strong><span class="description">procesos aparte, cuándo se disparan y su límite duro</span><code class="filename">paso-06-subagentes.md</code></a></li>
+              </ol>
+            </section>
+
+            <section class="leg" aria-labelledby="tramo-2">
+              <h2 id="tramo-2">Pasos 7–12</h2>
+              <ol class="steps" start="7">
+                <li class="step" data-status="documentado" data-search="07 7 Task list lista visible y documento de feature paso-07-task-list.md"><a class="card" href="assets/content/paso-07-task-list.html"><span class="card-top"><span class="number">07</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Task list</strong><span class="description">lista visible y documento de feature</span><code class="filename">paso-07-task-list.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="08 8 Background jobs comandos largos sin congelar la sesión paso-08-background-jobs.md"><a class="card" href="assets/content/paso-08-background-jobs.html"><span class="card-top"><span class="number">08</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Background jobs</strong><span class="description">comandos largos sin congelar la sesión</span><code class="filename">paso-08-background-jobs.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="09 9 Changes todo lo sin commitear incluidos worktrees de subagentes paso-09-changes.md"><a class="card" href="assets/content/paso-09-changes.html"><span class="card-top"><span class="number">09</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Changes</strong><span class="description">todo lo sin commitear, incluidos worktrees de subagentes</span><code class="filename">paso-09-changes.md</code></a></li>
+                <li class="step" data-status="documentado" data-search="10 Design canvas artboards HTML comentarios y handoff paso-10-design-canvas.md"><a class="card" href="assets/content/paso-10-design-canvas.html"><span class="card-top"><span class="number">10</span><span class="state documented">✓ Documentado</span></span><strong class="step-title">Design canvas</strong><span class="description">artboards HTML, comentarios y handoff</span><code class="filename">paso-10-design-canvas.md</code></a></li>
+                <li class="step pending next" aria-current="step" data-status="pendiente" data-search="11 Voice próximo pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">11</span><span class="next-label">Próximo</span></span><strong class="step-title">Voice</strong><span class="state pending">Pendiente · sin archivo</span></div></li>
+                <li class="step pending" data-status="pendiente" data-search="12 Music pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">12</span><span class="state pending">Pendiente</span></span><strong class="step-title">Music</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+              </ol>
+            </section>
+
+            <section class="leg" aria-labelledby="tramo-3">
+              <h2 id="tramo-3">Pasos 13–18</h2>
+              <ol class="steps" start="13">
+                <li class="step pending" data-status="pendiente" data-search="13 Customize pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">13</span><span class="state pending">Pendiente</span></span><strong class="step-title">Customize</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+                <li class="step pending" data-status="pendiente" data-search="14 Permissions pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">14</span><span class="state pending">Pendiente</span></span><strong class="step-title">Permissions</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+                <li class="step pending" data-status="pendiente" data-search="15 Memory pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">15</span><span class="state pending">Pendiente</span></span><strong class="step-title">Memory</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+                <li class="step pending" data-status="pendiente" data-search="16 Usage pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">16</span><span class="state pending">Pendiente</span></span><strong class="step-title">Usage</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+                <li class="step pending" data-status="pendiente" data-search="17 Diagnostics pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">17</span><span class="state pending">Pendiente</span></span><strong class="step-title">Diagnostics</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+                <li class="step pending" data-status="pendiente" data-search="18 That's the tour pendiente sin archivo todavía no tiene archivo para abrir"><div class="card"><span class="card-top"><span class="number">18</span><span class="state pending">Pendiente</span></span><strong class="step-title">That's the tour</strong><span class="description">Todavía no tiene archivo para abrir.</span></div></li>
+              </ol>
+              <p class="pending-note">Los pasos pendientes no tienen enlace.</p>
+            </section>
+          </div>
+        </div>
+
+        <div id="no-results" class="no-results" hidden>
+          <h2>No hay pasos que coincidan</h2>
+          <p>No encontramos resultados para “<span id="query-echo"></span>” con ese filtro. La búsqueda sigue ahí para que la puedas ajustar.</p>
+          <button id="reset" class="reset-button" type="button">Limpiar búsqueda y filtros</button>
+        </div>
+      </section>
+
+      <nav class="background" aria-labelledby="fondo-title">
+        <h2 id="fondo-title">Capítulos de fondo</h2>
+        <a href="assets/content/08-gentle-shell-desktop.html"><span><strong>Gentle Shell Desktop · la app GPUI</strong><small>08-gentle-shell-desktop.md</small></span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="assets/content/09-subagentes.html"><span><strong>Subagentes · el mapa completo de la delegación</strong><small>09-subagentes.md</small></span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>

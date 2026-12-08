@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero de avance · Tour de Gentle Shell</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f6f1;
+      --surface: #ffffff;
+      --ink: #17211b;
+      --muted: #4f5d54;
+      --line: #cbd2ca;
+      --green: #176b45;
+      --green-soft: #dceee3;
+      --amber: #81520a;
+      --amber-soft: #fff0d2;
+      --focus: #8b3dff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 38px;
+      width: min(100%, 1536px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 32px 40px;
+    }
+    .intro {
+      align-self: start;
+      position: sticky;
+      top: 32px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 260px;
+      margin: 0;
+      font-size: clamp(36px, 3.5vw, 52px);
+      line-height: .98;
+      letter-spacing: -.045em;
+    }
+    .lede {
+      margin: 18px 0 26px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .progress-panel {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .score strong {
+      font-size: 58px;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+    .score span { color: var(--muted); font-size: 14px; }
+    progress {
+      display: block;
+      width: 100%;
+      height: 10px;
+      border: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #d9ded8;
+      accent-color: var(--green);
+    }
+    progress::-webkit-progress-bar { background: #d9ded8; }
+    progress::-webkit-progress-value { background: var(--green); }
+    progress::-moz-progress-bar { background: var(--green); }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stats li { display: flex; align-items: center; gap: 6px; }
+    .stats svg { flex: 0 0 auto; }
+    .next {
+      margin-top: 24px;
+      padding: 18px;
+      border-left: 4px solid var(--amber);
+      background: var(--amber-soft);
+    }
+    .next-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .next strong { display: block; font-size: 22px; }
+    .next span:last-child { color: #65430f; font-size: 13px; }
+    .background-nav { margin-top: 26px; }
+    .background-nav h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+    .background-nav a {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .background-nav a:hover { color: var(--green); }
+    .background-nav strong { display: block; font-size: 14px; }
+    .background-nav small { display: block; color: var(--muted); font-size: 12px; }
+    .index {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr);
+      gap: 30px;
+      align-items: start;
+    }
+    .group {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .group-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 19px 20px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    .group-heading h2 { margin: 0; font-size: 19px; }
+    .group-heading span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .steps { margin: 0; padding: 0; list-style: none; }
+    .steps li + li { border-top: 1px solid #e2e6e0; }
+    .step-link {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 20px;
+      gap: 12px;
+      align-items: start;
+      min-height: 61px;
+      padding: 11px 16px;
+      text-decoration: none;
+      transition: background-color 140ms ease;
+    }
+    .step-link:hover { background: #edf5ef; }
+    .step-link:hover .step-title { color: var(--green); }
+    .number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-title { display: block; font-size: 14px; line-height: 1.3; }
+    .description {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 11px;
+    }
+    .filename {
+      display: block;
+      margin-top: 4px;
+      color: var(--green);
+      overflow-wrap: anywhere;
+    }
+    .arrow { margin-top: 4px; color: var(--green); }
+    .pending .group-heading { background: #faf7f0; }
+    .pending .steps li { padding: 13px 16px; }
+    .pending-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .pending .number {
+      border: 1px dashed #8d7856;
+      border-radius: 8px;
+      background: transparent;
+      color: #65430f;
+    }
+    .pending-title { display: block; font-size: 14px; }
+    .pending-state { display: block; color: #65430f; font-size: 12px; font-weight: 700; }
+    .pending-note {
+      margin: 0;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #faf7f0;
+      font-size: 12px;
+    }
+    @media (max-width: 1120px) {
+      .layout { grid-template-columns: 250px minmax(0, 1fr); gap: 24px; padding-inline: 24px; }
+      .index { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; padding: 24px 18px; }
+      .intro { position: static; }
+      h1 { max-width: none; }
+      .lede { max-width: 55ch; }
+      .progress-panel { max-width: 480px; }
+      .index { gap: 20px; }
+    }
+    @media (max-width: 420px) {
+      .step-link { grid-template-columns: 30px minmax(0, 1fr); padding-inline: 12px; }
+      .arrow { display: none; }
+      .group-heading { padding-inline: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#indice">Saltar al índice</a>
+  <div class="layout">
+    <header class="intro">
+      <p class="eyebrow">Gentle Shell · Tour guiado</p>
+      <h1>Índice del tour</h1>
+      <p class="lede">Los 18 pasos, su documentación y el archivo de cada capítulo. Entrá directo donde te toca seguir.</p>
+
+      <section class="progress-panel" aria-labelledby="avance-title">
+        <h2 id="avance-title" class="eyebrow">Avance de documentación</h2>
+        <div class="score"><strong>10</strong><span>de 18 pasos documentados · 56%</span></div>
+        <progress value="10" max="18" aria-label="10 de 18 pasos documentados">10 de 18</progress>
+        <ul class="stats" aria-label="Resumen por estado">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#176b45"/><path d="m4.5 8 2.2 2.2 4.8-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            10 documentados
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#fff0d2" stroke="#81520a"/><path d="M5 8h6" stroke="#81520a" stroke-width="1.8" stroke-linecap="round"/></svg>
+            8 pendientes
+          </li>
+        </ul>
+      </section>
+
+      <aside class="next" aria-label="Próximo paso">
+        <span class="next-label">Próximo paso</span>
+        <strong>11 · Voice</strong>
+        <span>Pendiente · todavía no tiene archivo</span>
+      </aside>
+
+      <nav class="background-nav" aria-labelledby="fondo-title">
+        <h2 id="fondo-title">Capítulos de fondo</h2>
+        <a href="../../05-tour-gentle-shell/08-gentle-shell-desktop.md">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="3" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 20h8M11 16v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span><strong>Gentle Shell Desktop</strong><small>La app GPUI · 08-gentle-shell-desktop.md</small></span>
+        </a>
+        <a href="../../05-tour-gentle-shell/09-subagentes.md">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 8v3M5 14v-3h12v3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span><strong>Mapa de subagentes</strong><small>La delegación completa · 09-subagentes.md</small></span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="indice" class="index" aria-label="Pasos del tour">
+      <section class="group" aria-labelledby="documentados-title">
+        <div class="group-heading">
+          <h2 id="documentados-title">Documentados</h2>
+          <span>Pasos 1–10 · abrir archivo</span>
+        </div>
+        <ol class="steps">
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-01-welcome.md"><span class="number">01</span><span><strong class="step-title">Welcome to Gentle Shell</strong><span class="description">el marco: harness, no chatbot</span><code class="filename">paso-01-welcome.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-02-el-prompt.md"><span class="number">02</span><span><strong class="step-title">The prompt</strong><span class="description">lenguaje natural, comandos con <code>/</code>, <code>Esc</code> como límite</span><code class="filename">paso-02-el-prompt.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-03-paleta-de-comandos.md"><span class="number">03</span><span><strong class="step-title">Command palette</strong><span class="description">el overlay de comandos y su atajo real en Linux (<code>ctrl+alt+k</code>)</span><code class="filename">paso-03-paleta-de-comandos.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-04-keymaps.md"><span class="number">04</span><span><strong class="step-title">Keymaps</strong><span class="description">reasignar atajos y usarlos como diagnóstico</span><code class="filename">paso-04-keymaps.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-05-modelos-y-perfiles.md"><span class="number">05</span><span><strong class="step-title">Models and profiles</strong><span class="description">modelo del orquestador y de cada rol</span><code class="filename">paso-05-modelos-y-perfiles.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-06-subagentes.md"><span class="number">06</span><span><strong class="step-title">Subagents</strong><span class="description">procesos aparte, cuándo se disparan y su límite duro</span><code class="filename">paso-06-subagentes.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-07-task-list.md"><span class="number">07</span><span><strong class="step-title">Task list</strong><span class="description">lista visible y documento de feature</span><code class="filename">paso-07-task-list.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-08-background-jobs.md"><span class="number">08</span><span><strong class="step-title">Background jobs</strong><span class="description">comandos largos sin congelar la sesión</span><code class="filename">paso-08-background-jobs.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-09-changes.md"><span class="number">09</span><span><strong class="step-title">Changes</strong><span class="description">todo lo sin commitear, incluidos worktrees de subagentes</span><code class="filename">paso-09-changes.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="step-link" href="../../05-tour-gentle-shell/paso-10-design-canvas.md"><span class="number">10</span><span><strong class="step-title">Design canvas</strong><span class="description">artboards HTML, comentarios y handoff</span><code class="filename">paso-10-design-canvas.md</code></span><svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ol>
+      </section>
+
+      <section class="group pending" aria-labelledby="pendientes-title">
+        <div class="group-heading">
+          <h2 id="pendientes-title">Pendientes</h2>
+          <span>Pasos 11–18</span>
+        </div>
+        <ol class="steps" start="11">
+          <li aria-current="step"><div class="pending-row"><span class="number">11</span><span><strong class="pending-title">Voice · Próximo</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">12</span><span><strong class="pending-title">Music</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">13</span><span><strong class="pending-title">Customize</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">14</span><span><strong class="pending-title">Permissions</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">15</span><span><strong class="pending-title">Memory</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">16</span><span><strong class="pending-title">Usage</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">17</span><span><strong class="pending-title">Diagnostics</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+          <li><div class="pending-row"><span class="number">18</span><span><strong class="pending-title">That's the tour</strong><span class="pending-state">Pendiente · sin archivo</span></span></div></li>
+        </ol>
+        <p class="pending-note">Los pasos pendientes no son enlaces: todavía no hay un archivo para abrir.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

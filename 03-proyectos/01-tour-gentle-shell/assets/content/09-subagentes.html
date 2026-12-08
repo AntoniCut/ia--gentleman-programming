@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>09 — Subagentes: quién hace qué y con qué permisos</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>09 — Subagentes: quién hace qué y con qué permisos</h1>
+<p>Este capítulo es el mapa de la delegación. Responde tres preguntas que suelen quedar mezcladas: <strong>qué es</strong> un subagente, <strong>cuándo</strong> se dispara uno, y <strong>qué puede tocar</strong> mientras corre.</p>
+<p>Si todavía no leíste <code>../04-guia/03-como-funciona-el-agente.md</code>, empezá por ahí: ese capítulo cuenta los dos niveles (primario y subagentes); este muestra el flujo entre ellos.</p>
+<h2>El mapa</h2>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph principal[&quot;Hilo principal — un solo contexto&quot;]
+        U[&quot;Vos&quot;]
+        O[&quot;Orquestador&lt;br/&gt;agente primario&quot;]
+    end
+
+    subgraph aislado[&quot;Subagentes — contexto propio, modelo propio&quot;]
+        E[&quot;Explorador&lt;br/&gt;lee mucho, devuelve poco&quot;]
+        W1[&quot;Worker A&quot;]
+        W2[&quot;Worker B&quot;]
+        V[&quot;Verificador&lt;br/&gt;juzga, no escribe&quot;]
+    end
+
+    U --&gt;|&quot;pide trabajo&quot;| O
+    O --&gt;|&quot;explora: más de un lote de lectura&quot;| E
+    O --&gt;|&quot;escribe: 2+ unidades independientes&quot;| W1
+    O --&gt;|&quot;escribe: 2+ unidades independientes&quot;| W2
+    O --&gt;|&quot;verifica: hay riesgo alto&quot;| V
+    E --&gt;|&quot;evidencia path:line&quot;| O
+    W1 --&gt;|&quot;diff en su superficie&quot;| O
+    W2 --&gt;|&quot;diff en su superficie disjunta&quot;| O
+    V --&gt;|&quot;veredicto por requisito&quot;| O
+    O --&gt;|&quot;sintetiza y responde&quot;| U
+</code></pre>
+<p>Lo que hay que leer en ese diagrama: <strong>las flechas no vuelven a vos</strong>. Todo lo que un subagente produce aterriza en el orquestador, que lo sintetiza y te responde. Vos nunca hablás con un subagente en el medio.</p>
+<h2>Qué es exactamente un subagente</h2>
+<p>No es el mismo agente pensando con más esfuerzo. Es un proceso aparte con cuatro cosas propias:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué significa en la práctica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Contexto</strong></td>
+<td>Ventana propia. No ve esta conversación, ni tus mensajes, ni lo que ya se decidió. Todo lo que necesita saberle llega en el encargo</td>
+</tr>
+<tr>
+<td><strong>Modelo</strong></td>
+<td>El que definiste para ese rol en el profile. Un explorador puede ir en un modelo barato y rápido; el verificador no debería</td>
+</tr>
+<tr>
+<td><strong>Superficie de edición</strong></td>
+<td>Las rutas que tiene permitido tocar. Lo hace cumplir el runtime, no la buena voluntad del modelo</td>
+</tr>
+<tr>
+<td><strong>Verificación</strong></td>
+<td>Sus propias vueltas de chequeo. No hereda los tests que corriste vos</td>
+</tr>
+</tbody></table></div>
+<p>La consecuencia más importante es la del contexto: el hilo principal se mantiene limpio. Un explorador puede leer treinta archivos y devolver dos mil tokens con evidencia; lo que queda en tu sesión es la conclusión, no los treinta archivos.</p>
+<h2>Los tres roles</h2>
+<p>Los nombres cambian según el entorno (en OpenCode son <code>explore</code>, <code>worker</code>, <code>verify</code>; en Pi llevan prefijo <code>gentle-ai-</code>), pero los roles son los mismos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Se le pide</th>
+<th>Devuelve</th>
+<th>Modelo razonable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Explorador</strong></td>
+<td>Entender código existente</td>
+<td>Evidencia <code>archivo:línea</code> y una síntesis corta</td>
+<td>Rápido y barato</td>
+</tr>
+<tr>
+<td><strong>Worker</strong></td>
+<td>Escribir una unidad de trabajo</td>
+<td>El diff, más qué <code>S#</code> cubrió</td>
+<td>Bueno en código</td>
+</tr>
+<tr>
+<td><strong>Verificador</strong></td>
+<td>Juzgar si cumple</td>
+<td>Veredicto por requisito, con lo que falló incluido</td>
+<td>Fuerte: juzgar mal es peor que no juzgar</td>
+</tr>
+</tbody></table></div>
+<p>Un detalle que no conviene saltear: el verificador es independiente <strong>a propósito</strong>. Revisar tu propio trabajo tiene un sesgo conocido: uno valida lo que quiso hacer, no lo que efectivamente hizo. Por eso la verificación de un cambio de riesgo alto no la hace el mismo proceso que lo escribió.</p>
+<h2>Cuándo se dispara la delegación</h2>
+<p>Estas son las condiciones reales. Ninguna es &quot;la tarea es grande&quot; ni &quot;hay muchos archivos&quot;:</p>
+<ol>
+<li><strong>Presupuesto de exploración agotado.</strong> Si entender el asunto requiere más de un lote de lectura —o más de unas pocas consultas— va un explorador. El criterio es cuánto contexto cuesta entender, no cuántos archivos hay.</li>
+<li><strong>Dos o más unidades de trabajo independientes.</strong> Si hay dos comportamientos que se pueden resolver por separado y cada uno es trabajo pesado, van juntos en paralelo. Los tests, la documentación y el código de un mismo comportamiento son <strong>una sola unidad</strong>: no se parten.</li>
+<li><strong>Riesgo alto declarado.</strong> Cuando el cambio toca algo de esta lista, va un verificador independiente:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Riesgo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Datos irreversibles</td>
+<td>Una migración, un borrado, un cambio de formato</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Seguridad</td>
+<td>Auth, permisos, credenciales, guardas</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Contratos que otros consumen</td>
+<td>API pública, flags de CLI, formatos de config</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Concurrencia</td>
+<td>Estado compartido, locks</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Entrega y entorno</td>
+<td>Instaladores, release, CI, dependencias</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sin test que lo cubra</td>
+<td>Un cambio donde ningún test detectaría la regresión</td>
+</tr>
+</tbody></table></div>
+<h2>Cuándo no se delega</h2>
+<ul>
+<li><strong>Pocos archivos, cambio entendido.</strong> Se hace inline. Delegar acá solo suma latencia y una capa de comunicación.</li>
+<li><strong>La tarea es grande pero indivisible.</strong> Tamaño no es sinónimo de paralelismo.</li>
+<li><strong>El worker ya falló varias veces.</strong> No se relanza el mismo intento para esquivar un límite. Se diagnostica el motivo y, si hay una hipótesis nueva, se relanza con otro alcance.</li>
+<li><strong>Para evitar enfrentar un fallo.</strong> Si algo se rompió, lo resuelve el padre. Delegarlo es trasladar el problema, no resolverlo.</li>
+</ul>
+<h2>El límite duro: dos writers a la vez</h2>
+<p>Dos writers en paralelo <strong>solo</strong> si sus superficies de edición no se solapan, o si cada uno trabaja en un worktree aislado. Esto lo impone el runtime.</p>
+<p>El motivo es simple: dos procesos escribiendo el mismo archivo se pisan y el resultado se pierde sin error visible. Si las superficies se solapan, se serializa.</p>
+<h2>Cómo mirarlos mientras corren</h2>
+<p>Aparecen en pantalla a medida que trabajan y podés abrirlos para leer qué están haciendo. No son una caja negra que devuelve un resultado después de veinte minutos.</p>
+<ul>
+<li><code>/gentle:agents</code></li>
+<li><code>alt+a</code> (en Linux la combinación real suele ser otras; el paso 4 de <code>/gentle:guide</code> te muestra la tabla de atajos y te deja reasignarla)</li>
+</ul>
+<h2>Para seguir</h2>
+<ul>
+<li>El qué hacen los subagentes en cada paso del método: <code>../04-guia/04-odd.md</code></li>
+<li>El detalle por entorno: <code>../04-guia/06-opencode.md</code> y <code>../04-guia/07-cursor.md</code></li>
+<li>La app de escritorio: <code>08-gentle-shell-desktop.md</code></li>
+</ul>
+
+  </main>
+</body>
+</html>

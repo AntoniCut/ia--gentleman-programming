@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 1 — Welcome to Gentle Shell</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 1 — Welcome to Gentle Shell</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>el Gentleman is a coding agent harness: it explores before it writes, tracks larger work, delegates to subagents and checks its own changes. This tour shows where everything lives.</p>
+</blockquote>
+<p>Este paso no es una función de la app: es el marco conceptual. No te señala un botón, te dice qué estás mirando antes de mostrarte dónde está cada cosa.</p>
+<h2>Es un harness, no un chatbot</h2>
+<p>El modelo solo no sabe cuándo parar, ni cuándo leer antes de escribir, ni cuándo pedir permiso. Gentle Shell es la capa que lo obliga.</p>
+<p>La diferencia se ve en el primer pedido. Si le decís &quot;arreglá el login&quot;:</p>
+<ul>
+<li>Un chatbot te escupe código.</li>
+<li>Este primero lee el módulo de auth, los tests, ve quién más consume esa función, y recién ahí propone.</li>
+</ul>
+<h2>Las cinco afirmaciones del paso</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Afirmación</th>
+<th>Dónde se ve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Es un harness, no un chatbot</td>
+<td>Todo el comportamiento</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Explora antes de escribir</td>
+<td>Paso 2, el prompt</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Trackea el trabajo grande</td>
+<td>Paso 7, la lista de tareas</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Delega a subagentes</td>
+<td>Paso 6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Se chequea a sí mismo</td>
+<td>Verificadores y tests</td>
+</tr>
+</tbody></table></div>
+<h2>El mapa del tour</h2>
+<p>Los 18 pasos no son todos conceptos. Los primeros son el marco y después viene el mapa de la interfaz.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rango</th>
+<th>Qué cubre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>El marco: qué es esto</td>
+</tr>
+<tr>
+<td>2–5</td>
+<td>Cómo le hablás: prompt, paleta, keymaps, modelos</td>
+</tr>
+<tr>
+<td>6–9</td>
+<td>Cómo trabaja: subagentes, tareas, jobs, cambios</td>
+</tr>
+<tr>
+<td>10–12</td>
+<td>Herramientas: canvas de diseño, voz, música</td>
+</tr>
+<tr>
+<td>13–17</td>
+<td>Configuración y estado: customización, permisos, memoria, uso, diagnóstico</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Cierre</td>
+</tr>
+</tbody></table></div>
+<h2>Cómo volver a este paso</h2>
+<pre><code class="language-text">/gentle:guide
+</code></pre>
+<p>El tour se maneja con <code>start</code>, <code>next</code>, <code>previous</code>, <code>show &lt;paso&gt;</code> y <code>end</code>. Si el popover se cierra, <code>start</code> lo vuelve a abrir en el paso 1; desde ahí podés saltar con <code>show</code>.</p>
+<p>Los identificadores de los pasos son: <code>welcome</code>, <code>prompt</code>, <code>palette</code>, <code>keymaps</code>, <code>models</code>, <code>agents</code>, <code>todos</code>, <code>jobs</code>, <code>changes</code>, <code>design</code>, <code>voice</code>, <code>music</code>, <code>customize</code>, <code>permissions</code>, <code>memory</code>, <code>usage</code>, <code>diagnostics</code>, <code>end</code>.</p>
+<hr>
+<p>Siguiente: <code>paso-02-el-prompt.md</code></p>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 9 — Changes</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 9 — Changes</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>Every uncommitted change of the session and its subagents&#39; worktrees, with its diff. Press o to open a file in your editor.
+Try: <code>/gentle:changes</code> · <code>alt+g</code></p>
+</blockquote>
+<h2>Qué agrega</h2>
+<p>Todo lo que está sin commitear, en un solo lugar. Pero lo importante no es &quot;un diff&quot;, es <strong>de dónde lo junta</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Origen</th>
+<th>Por qué aparece</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>El worktree donde estás trabajando</td>
+<td>Es el caso obvio</td>
+</tr>
+<tr>
+<td>Los worktrees de los subagentes</td>
+<td>Cada worker en worktree aislado escribe en otro directorio</td>
+</tr>
+<tr>
+<td>Un worktree del mismo clon que registraste a mano</td>
+<td>Para no tener que cambiar de ventana</td>
+</tr>
+</tbody></table></div>
+<p>Sin esto, un worker en un worktree separado escribe código que no ves en ningún lado. Te enterás cuando el reporte dice &quot;listo&quot; y el diff estaba a tres directorios de distancia.</p>
+<h2>Para qué sirve en serio</h2>
+<p><strong>1. Ver el trabajo de los subagentes.</strong> Es la única forma cómoda de revisar qué escribió cada uno cuando corren en paralelo.</p>
+<p><strong>2. Detectar el cruce de superficies.</strong> Si dos workers debían tener superficies disjuntas (paso 6) y acá ves el mismo archivo tocado por los dos, el paralelismo salió mal. Esto se ve en treinta segundos; sin esta vista, se ve en el merge.</p>
+<p><strong>3. Ver lo que NO está commiteado antes de pedir un review.</strong> Un review nativo corre sobre un rango commiteado o sobre un candidato del workspace. Si hay cambios sueltos afuera, no son parte de lo que se revisó. Ese malentendido es caro: &quot;el review aprobó&quot; y había tres archivos sin incluir.</p>
+<h2>La tecla <code>o</code></h2>
+<p>Abre el archivo en tu editor. Es el detalle que hace la diferencia: la app te da el mapa de qué cambió, pero <strong>la lectura fina la hacés en la herramienta que ya usás</strong>. El panel no pretende reemplazar a tu editor.</p>
+<h2>Cómo se conecta con el resto</h2>
+<pre><code class="language-text">subagentes escriben       →  Changes lo junta
+Changes                   →  lo mirás vos (lectura)
+commit (bounded slice)    →  el candidato que el review puede evaluar
+review                    →  juicio sobre ese candidato
+</code></pre>
+<p>El orden importa. <code>Changes</code> es visibilidad, no es review ni es aprobación. Ninguna cantidad de lectura en este panel equivale a un test corrido o a un review hecho.</p>
+<h2>El atajo</h2>
+<p>El tour dice <code>alt+g</code>. Con <code>alt+k</code> ya vimos que el texto del tour no refleja el binding de Linux, así que lo probable es que acá pase lo mismo. Verificá en <code>Customize → Keymaps</code> (paso 4).</p>
+<h2>Registro manual de worktrees</h2>
+<p>Si abriste un worktree del mismo clon y querés que aparezca acá, se registra para la sesión. A partir de ahí, <code>Changes</code> también lista sus cambios sin commitear.</p>
+<hr>
+<p>Anterior: <code>paso-08-background-jobs.md</code> · Siguiente: paso 10 — Design canvas (pendiente de documentar)</p>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>08 — Gentle Shell Desktop (la app GPUI)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>08 — Gentle Shell Desktop (la app GPUI)</h1>
+<blockquote>
+<p><strong>Ojo con el nombre.</strong> Hay dos cosas distintas que se llaman &quot;desktop&quot;:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Qué es</th>
+<th>Cómo se instala</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gentle Shell Desktop</strong></td>
+<td>Herdr app + los mods <code>gentle-*</code> y el layout de Gentle Shell. Es la que documenta el repo <code>gentle-shell</code></td>
+<td><code>gentle-shell desktop</code></td>
+</tr>
+<tr>
+<td><strong>Gentle Shell app (GPUI)</strong></td>
+<td>App nativa aparte, en Rust + GPUI, con server propio y acceso remoto. <strong>Es la del video</strong></td>
+<td>Release de <code>gentle-shell-gpui</code></td>
+</tr>
+</tbody></table></div>
+<p>El video &quot;Gentle Shell Desktop — te explico su arquitectura y cómo puedes usarlo remoto&quot; habla de la <strong>segunda</strong>. Si corrés <code>gentle-shell desktop</code> esperando la app del video, vas a instalar Herdr. No es un error: son dos productos distintos con nombres parecidos.</p>
+</blockquote>
+<h2>Qué es la app GPUI</h2>
+<p>Una app de escritorio nativa (Rust + GPUI) que envuelve a Gentle Shell. No reimplementa el agente: cada tab arranca <code>gentle-shell --mode rpc</code> y le habla por el protocolo RPC de Pi. Por eso el Gentleman, ODD, los subagentes, los permisos, Engram, el review y las skills funcionan igual que en la TUI.</p>
+<p>La diferencia es lo que agrega alrededor:</p>
+<ul>
+<li>Workspaces y panes con terminales reales.</li>
+<li>Chat con tool calls como tarjetas, thinking colapsable y composer.</li>
+<li>Files, Git (diffs, branches, worktrees) y navegador interno.</li>
+<li>UI generativa: diagramas, tablas, formularios, checklists y canvases que el agente dibuja en la conversación.</li>
+<li>Panel de agentes, jobs, review y estadísticas de uso/costo.</li>
+<li>Temas, fondos animados y música.</li>
+<li>Un <strong>server</strong> que corre las sesiones aunque cierres la ventana.</li>
+<li><strong>Acceso remoto</strong> desde otra máquina o el teléfono.</li>
+</ul>
+<h2>La arquitectura en una imagen</h2>
+<pre><code>┌──────────────────────────────┐
+│ App GPUI (Rust)              │  la ventana
+│  workspace, tabs, panes      │
+└──────────────┬───────────────┘
+               │ RPC
+┌──────────────▼───────────────┐
+│ gentle-shell --mode rpc      │  el agente de cada sesión
+└──────────────┬───────────────┘
+               │
+┌──────────────▼───────────────┐
+│ gentle-shell-server          │  dueño de las sesiones
+│  (sin ventana, sigue vivo)   │
+└───────┬──────────────┬───────┘
+        │              │
+   esta máquina    otras máquinas
+                   (SSH / Tailscale / pairing)
+</code></pre>
+<p>Tres ideas que explican todo lo demás:</p>
+<ol>
+<li><strong>El core sigue en Go.</strong> La app es la capa Rust/GPUI. No hay dos cerebros: hay un core y un cliente.</li>
+<li><strong>El server es el dueño de las sesiones.</strong> Cerrar la app no mata agentes, workers ni background jobs. La app se reengancha al volver.</li>
+<li><strong>La app es un cliente.</strong> Puede correr local, contra un server en otra máquina, o dejar que el teléfono entre por la web.</li>
+</ol>
+<h2>Requisitos en tu máquina</h2>
+<p>Verificado el 2026-12-08 en Ubuntu 24.04.5 (x86_64):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gentle Shell (TUI)</td>
+<td>✅ 5.1.0, home aislado en <code>~/.gentle-shell/agent</code>, <code>setup --check</code> ok</td>
+</tr>
+<tr>
+<td>Node.js ≥ 22.19</td>
+<td>✅ v24.22.3</td>
+</tr>
+<tr>
+<td>WebKitGTK 4.1 (navegador interno)</td>
+<td>✅ <code>libwebkit2gtk-4.1.so.0</code> presente</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Tailscale</td>
+<td>❌ no instalado (solo hace falta para acceso remoto)</td>
+</tr>
+</tbody></table></div>
+<p>Para chequearlo de nuevo:</p>
+<pre><code class="language-bash">gentle-shell --version --json
+gentle-shell setup --check
+node -v
+ldconfig -p | grep webkit2gtk-4.1
+</code></pre>
+<p>Opcional: <code>gentle-shell upgrade</code> para pasar de 5.1.0 a la última estable (5.2.1 al escribir esto). No es requisito para la app.</p>
+<h2>Instalar la app en Linux</h2>
+<h3>1. Descargar el release</h3>
+<p>Andá a <a href="https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/latest">https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/latest</a> y bajá el asset de Linux. Al 2026-12-08 el último es <code>0.1.35</code>.</p>
+<pre><code class="language-bash">cd ~/Descargas
+base=https://github.com/Gentleman-Programming/gentle-shell-gpui/releases/download/v0.1.35
+curl -LO &quot;$base/gentle-shell-gpui-0.1.35-linux-x86_64.tar.gz&quot;
+curl -LO &quot;$base/SHA256SUMS&quot;
+sha256sum -c SHA256SUMS --ignore-missing
+</code></pre>
+<p>La línea del tarball tiene que decir <code>OK</code> o <code>La suma coincide</code> (según el idioma del sistema). Si no, no sigas: volvé a bajar el archivo.</p>
+<h3>2. Extraer y ejecutar</h3>
+<pre><code class="language-bash">tar -xzf gentle-shell-gpui-0.1.35-linux-x86_64.tar.gz
+./gentle-shell-gpui-0.1.35/gentle-shell-gpui
+</code></pre>
+<p>El tarball trae el binario de la app y también <code>gentle-shell-server</code> al lado. Si la vas a dejar instalada, mové la carpeta a un lugar estable (por ejemplo <code>~/.local/opt/</code>) antes de crear el acceso del menú, así no depende de <code>~/Descargas</code>.</p>
+<p>La primera vez abre una pantalla de setup que revisa Node, Gentle Shell, su setup, un proveedor logueado, Git y (opcional) Engram. Lo que se puede instalar sin contraseña lo instala; lo que necesita <code>sudo</code> lo abre en una tab de terminal con el comando escrito. No toca tu Node del sistema ni tu shell profile.</p>
+<h3>3. Dejarla en el launcher</h3>
+<p>Con la app abierta: <code>Ctrl+K</code> → <strong>Install desktop entry</strong>. Eso agrega la app y el icono al menú de aplicaciones. Para sacarlo: <strong>Remove desktop entry</strong>.</p>
+<h3>4. Actualizar</h3>
+<p>La app chequea releases cada 6 horas y muestra un pill de <strong>Update</strong> en la barra de título. También está en Configuration → App. La descarga se verifica contra <code>SHA256SUMS</code> y no instala nada sin tu click. En Linux reemplaza el binario en el lugar, conservando permisos.</p>
+<p>Una build desde source (<code>cargo run --release</code>) no se auto-actualiza.</p>
+<h3>Si algo falla</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No abre o falla el navegador interno</td>
+<td><code>sudo apt install libwebkit2gtk-4.1-0</code></td>
+</tr>
+<tr>
+<td>No hay video en los fondos animados</td>
+<td><code>sudo apt install gstreamer1.0-plugins-good gstreamer1.0-libav</code></td>
+</tr>
+<tr>
+<td>Querés compilar desde source</td>
+<td>Necesitás Rust 1.88+, Node y las libs de GPUI/WebKitGTK/GStreamer. Ver el install guide oficial</td>
+</tr>
+</tbody></table></div>
+<h2>Acceso remoto y teléfono (opcional)</h2>
+<p>El video muestra esto en vivo. La idea: <strong>una máquina es el host</strong> y el teléfono habla solo con ella; el host llega a las demás. El teléfono es una web app (PWA) servida por el host dentro de tu tailnet.</p>
+<p>Resumen del camino corto:</p>
+<ol>
+<li><p><strong>Tailscale en todos lados.</strong> Instalalo en el host, en cada máquina con agentes y en el teléfono, con la misma cuenta. En la consola de Tailscale activá MagicDNS y HTTPS certificates.</p>
+</li>
+<li><p><strong>El server en el host</strong> (con Gentle Shell instalado y logueado ahí):</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/Gentleman-Programming/gentle-shell-gpui/main/packaging/server/install.sh | sh
+gentle-shell-server install --tailnet --web
+sudo loginctl enable-linger $USER   # Linux: que siga vivo sin sesión abierta
+</code></pre>
+</li>
+<li><p><strong>Las demás máquinas alcanzables</strong>: en la app, Configuration → Remote access → <strong>Reachable from the tailnet</strong>; o <code>gentle-shell-server install --tailnet</code> en una máquina sin la app.</p>
+</li>
+<li><p><strong>Hacer host</strong>: Configuration → Remote access → Machines → <strong>Add a machine</strong> (<code>tailscale://&lt;host&gt;</code>) → <strong>Make host</strong> → activar <strong>Phone access</strong>.</p>
+</li>
+<li><p><strong>HTTPS</strong>: corré en el host el comando que muestra la página:</p>
+<pre><code class="language-bash">tailscale serve --bg http://127.0.0.1:47472/&lt;secret&gt;
+</code></pre>
+<p>El <code>&lt;secret&gt;</code> es el prefijo que está en <code>~/.local/state/gentle-shell-server/web-prefix</code>. Si Tailscale dice <em>Access denied</em>: <code>sudo tailscale set --operator=$USER</code> y reintentá.</p>
+</li>
+<li><p><strong>En el teléfono</strong>: abrí <code>https://&lt;host&gt;.&lt;tailnet&gt;.ts.net</code>, agregalo a la pantalla de inicio y activá Settings → Notifications → <strong>Notify this phone</strong>.</p>
+</li>
+</ol>
+<p>El server también se puede manejar sin la app:</p>
+<pre><code class="language-bash">gentle-shell-server list
+gentle-shell-server list --json
+gentle-shell-server status
+</code></pre>
+<p>Documentación oficial: <a href="https://github.com/Gentleman-Programming/gentle-shell-gpui/blob/main/docs/remote.md">https://github.com/Gentleman-Programming/gentle-shell-gpui/blob/main/docs/remote.md</a></p>
+<h2>Qué mirar del video (si no querés las 2 horas)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Minuto</th>
+<th>Tema</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>18:32</td>
+<td>Qué es: &quot;una app de escritorio acelerada por GPU&quot;, terminal + manager de agentes + multiplexor</td>
+</tr>
+<tr>
+<td>24:51</td>
+<td>Arquitectura: server detrás y conexión de máquinas por Tailscale</td>
+</tr>
+<tr>
+<td>36:37</td>
+<td>El server corre las sesiones: cerrar la app no las mata</td>
+</tr>
+<tr>
+<td>41:57</td>
+<td>La web app/PWA en el teléfono</td>
+</tr>
+<tr>
+<td>47:56</td>
+<td>Instalación y quick start</td>
+</tr>
+<tr>
+<td>1:03:04</td>
+<td>El core en Go, la app en Rust/GPUI</td>
+</tr>
+<tr>
+<td>1:25:47</td>
+<td>Demo del teléfono manejando sesiones</td>
+</tr>
+</tbody></table></div>
+<h2>Límites y letra chica</h2>
+<ul>
+<li>El video muestra la versión de <code>main</code>; lo estable es el release <code>0.1.35</code> (8 dic 2026).</li>
+<li>La TUI <strong>no muere</strong>: sigue mantenida. La app es otra puerta de entrada, no un reemplazo del core.</li>
+<li>La app es un cliente: necesita Gentle Shell instalado y su <code>setup</code> hecho. Una Gentle Shell anterior a 4.8 no tiene el Desktop channel.</li>
+<li>En macOS la app no está notarizada y en Windows puede saltar SmartScreen. En Linux es un tarball y no hay ese problema.</li>
+<li>El acceso remoto no es magia: necesita Tailscale y, para el teléfono, un host siempre encendido (una mini PC, un VPS o una Mac que no duerme).</li>
+<li>En Windows el server corre solo con la sesión iniciada; por eso Windows no puede ser host. Como máquina reachable funciona.</li>
+</ul>
+<h2>Checklist para esta máquina</h2>
+<p>Estado al 2026-12-08: instalada en <code>~/.local/opt/gentle-shell-gpui-0.1.35</code>, abierta y con el server corriendo. Setup inicial 4/4 (Node 24.22.3, Gentle Shell 5.1.0, companion Gentle AI 5.1.0, provider <code>opencode-go</code>). Falta el entry del menú.</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> TUI 5.1.0 instalada y <code>setup --check</code> ok</li>
+<li><input checked="" disabled="" type="checkbox"> Node v24.22.3</li>
+<li><input checked="" disabled="" type="checkbox"> WebKitGTK 4.1</li>
+<li><input checked="" disabled="" type="checkbox"> Descargar <code>gentle-shell-gpui-0.1.35-linux-x86_64.tar.gz</code> y verificar SHA-256</li>
+<li><input checked="" disabled="" type="checkbox"> Extraer en <code>~/.local/opt/gentle-shell-gpui-0.1.35</code> y abrir la app</li>
+<li><input checked="" disabled="" type="checkbox"> Completar el setup inicial en la ventana</li>
+<li><input disabled="" type="checkbox"> <code>Ctrl+K</code> → <strong>Install desktop entry</strong></li>
+<li><input disabled="" type="checkbox"> (Opcional) Tailscale + <code>gentle-shell-server</code> + teléfono</li>
+</ul>
+
+  </main>
+</body>
+</html>
