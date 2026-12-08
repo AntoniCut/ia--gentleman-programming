@@ -14,6 +14,8 @@ El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los 
 | 4 | `paso-04-keymaps.md` | Reasignar atajos y usarlos como diagnóstico |
 | 5 | `paso-05-modelos-y-perfiles.md` | Modelo del orquestador y de cada rol de subagente |
 | 6 | `paso-06-subagentes.md` | Procesos aparte, cuándo se disparan y su límite duro |
+| 7 | `paso-07-task-list.md` | La lista visible, el documento de feature y sus reglas |
+| 8 | `paso-08-background-jobs.md` | Comandos largos sin congelar la sesión |
 
 ## Los capítulos
 
@@ -42,9 +44,9 @@ En cambio `alt+a` para el panel de subagentes aparece solo en el texto del tour 
 
 ## Pendiente
 
-Los pasos 7 a 18 del tour todavía no están documentados:
+Los pasos 9 a 18 del tour todavía no están documentados:
 
 ```text
-7 todos · 8 jobs · 9 changes · 10 design · 11 voice · 12 music
+9 changes · 10 design · 11 voice · 12 music
 13 customize · 14 permissions · 15 memory · 16 usage · 17 diagnostics · 18 end
 ```

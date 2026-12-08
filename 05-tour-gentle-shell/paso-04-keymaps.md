@@ -7,7 +7,7 @@
 
 ## Qué hay ahí
 
-Un editor de atajos completo. Lista **todos** los shortcuts que existen, no solo los que la documentación menciona. Es la fuente de verdad: si querés saber qué tecla hace algo, se mira acá y no en un `.md`.
+Un editor de atajos completo. Lista **todos** los shortcuts que existen, no solo los que la documentación menciona. Es la fuente de verdad: si querés saber qué tecla hace algo, se mira acá y no en un archivo.
 
 ## Cómo se reasigna
 
