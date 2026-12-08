@@ -184,7 +184,7 @@
   <main class="prose">
 <h1>05 — Tour de Gentle Shell</h1>
 <p>El recorrido guiado de la app de escritorio, paso por paso, más los dos capítulos que salieron de ahí.</p>
-<p>El tour se abre con <code>/gentle:guide</code> y tiene 18 pasos. Estos archivos cubren los primeros seis: el marco, cómo le hablás al agente y cómo trabaja por dentro.</p>
+<p>El tour se abre con <code>/gentle:guide</code> y tiene 18 pasos. Estos archivos cubren los primeros doce: el marco, cómo le hablás al agente, cómo trabaja por dentro y qué agrega el escritorio.</p>
 <h2>Los pasos</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -244,6 +244,16 @@
 <td><a href="paso-10-design-canvas.html"><code>paso-10-design-canvas.md</code></a></td>
 <td>Artboards HTML en un canvas local, comentarios y handoff</td>
 </tr>
+<tr>
+<td>11</td>
+<td><a href="paso-11-voice.html"><code>paso-11-voice.md</code></a></td>
+<td>Dictado local con push-to-talk</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="paso-12-music.html"><code>paso-12-music.md</code></a></td>
+<td>Música compuesta en vivo por <code>gentle-stream</code> y controlada desde el prompt</td>
+</tr>
 </tbody></table></div>
 <h2>Los capítulos</h2>
 <div class="table-wrap"><table>
@@ -267,7 +277,7 @@
 </tbody></table></div>
 <p>Conservan el nombre original para que cualquier nota o enlace que ya apunte a <a href="08-gentle-shell-desktop.html"><code>08-gentle-shell-desktop.md</code></a> o <a href="09-subagentes.html"><code>09-subagentes.md</code></a> siga siendo reconocible. El prefijo <code>paso-NN</code> distingue los pasos del tour de esos capítulos.</p>
 <h2>Cómo leer esta carpeta</h2>
-<p>Si es tu primera vez con la app: <code>paso-01</code> a <code>paso-06</code> en orden. Son cortos.</p>
+<p>Si es tu primera vez con la app: <code>paso-01</code> a <code>paso-12</code> en orden. Son cortos.</p>
 <p>Si querés el detalle técnico de la delegación: <a href="09-subagentes.html"><code>09-subagentes.md</code></a>.
 Si querés instalar o configurar la app: <a href="08-gentle-shell-desktop.html"><code>08-gentle-shell-desktop.md</code></a>.</p>
 <h2>Lo verificado y lo que no</h2>
@@ -275,13 +285,15 @@ Si querés instalar o configurar la app: <a href="08-gentle-shell-desktop.html">
 <ul>
 <li>El atajo de la paleta en Linux es <code>ctrl+alt+k</code>. El texto del tour dice <code>alt+k</code>, que es una abreviación.</li>
 <li><code>ctrl+k</code> está ocupado por otra acción, y por eso la paleta no usa la combinación obvia.</li>
+<li>La música no trae pistas: el paquete no tiene audio de fondo, y el reproductor <code>gentle-stream</code> compone en vivo. Sin <code>libportaudio</code> en el sistema, la salida depende de lo que traiga el wheel de <code>sounddevice</code>.</li>
 </ul>
 <p>En cambio <code>alt+a</code> para el panel de subagentes aparece solo en el texto del tour y <strong>no fue verificado contra la tabla de keymaps</strong>. Se comprueba en <code>Customize → Keymaps</code>.</p>
 <h2>Pendiente</h2>
-<p>Los pasos 11 a 18 del tour todavía no están documentados:</p>
-<pre><code class="language-text">11 voice · 12 music · 13 customize · 14 permissions
+<p>Los pasos 13 a 18 del tour todavía no están documentados:</p>
+<pre><code class="language-text">13 customize · 14 permissions
 15 memory · 16 usage · 17 diagnostics · 18 end
 </code></pre>
+<p>Ojo con la numeración: el tour omite los pasos cuyo comando o herramienta no existe en la sesión (<code>gentle-guide.ts:69-71</code>). En una sesión hija, por ejemplo, el paso de música desaparece y el tour queda más corto. El número depende de la máquina.</p>
 
   </main>
 </body>

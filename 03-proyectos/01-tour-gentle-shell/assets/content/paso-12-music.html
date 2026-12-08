@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 12 — Music</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 12 — Music</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>Background music while you work, controlled from the prompt.
+Try: <code>/gentle:music</code></p>
+</blockquote>
+<h2>Qué promete</h2>
+<p>Tres ideas en una línea:</p>
+<ul>
+<li><strong>Música de fondo</strong>: algo que suena mientras trabajás, no un reproductor que tenés que atender.</li>
+<li><strong>Controlada desde el prompt</strong>: se maneja con un comando, sin salir de la sesión ni abrir otra app.</li>
+<li><strong>Implícito en &quot;background&quot;</strong>: no interrumpe. Suena y vos seguís escribiendo.</li>
+</ul>
+<p>La tercera es la que hay que revisar, porque el mecanismo real no es exactamente ese.</p>
+<h2>Qué hay realmente en la 5.1.0</h2>
+<p>El comando existe y está registrado:</p>
+<pre><code class="language-text">extensions/gentle-music.ts:24   MUSIC_COMMAND_NAME = &quot;gentle:music&quot;
+extensions/gentle-music.ts:329  pi.registerCommand(MUSIC_COMMAND_NAME, { ... })
+</code></pre>
+<p>Pero la música no viene con Pi. No hay ni una pista de audio en el paquete: los únicos sonidos propios son <code>assets/sounds/{attention,error,success}.wav</code>, que son avisos de la interfaz, no música.</p>
+<p>Lo que hace la extensión es <strong>cederle la terminal a otro programa</strong>: <code>gentle-stream</code>, un reproductor en Python que compone la música en vivo. La app le pasa el control (<code>spawn</code> con <code>stdio: inherit</code>) y recuperás la sesión con una tecla.</p>
+<p>La resolución del reproductor tiene cuatro intentos, en este orden:</p>
+<ol>
+<li><code>gentle-stream</code> en el <code>PATH</code>.</li>
+<li>El reproductor que trae la instalación gestionada.</li>
+<li><code>uvx --from &lt;spec&gt;</code>.</li>
+<li><code>uv tool run --from &lt;spec&gt;</code>.</li>
+</ol>
+<p>Si la instalación está gestionada (<code>GENTLE_SHELL_PREFIX</code> definido), la primera vez descarga uv, Python 3.13 y el reproductor en <code>&lt;prefix&gt;/music</code>. Son unos 150 MB.</p>
+<h2>Cómo se controla desde el prompt</h2>
+<p>El comando acepta <strong>una sola palabra</strong> con significado propio:</p>
+<pre><code class="language-text">/gentle:music next      → siguiente pieza, mismo ánimo
+/gentle:music pause     → pausa
+/gentle:music play      → reanuda
+/gentle:music stop      → corta
+/gentle:music status    → qué está sonando
+</code></pre>
+<p>Cualquier otra cosa <strong>no es un error</strong>: se interpreta como <em>mood</em> y se le pasa al reproductor como <code>--mood</code>.</p>
+<pre><code class="language-text">/gentle:music lluvia en una librería vieja, piano lento
+</code></pre>
+<p>El ánimo se escribe en cualquier idioma, porque lo lee el modelo de la sesión (de ahí que el mensaje de la app diga &quot;Any language; Gentle Shell&#39;s model reads it&quot;). La extensión también le pasa al reproductor cuál es el modelo activo (<code>--model provider/id</code>), así la composición usa lo que ya tenés configurado.</p>
+<p>Dentro del reproductor, dos teclas:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>b</code></td>
+<td>Volver a Pi y dejar la música sonando</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Volver a Pi y cortar la música</td>
+</tr>
+</tbody></table></div>
+<p>El estado que guarda Pi es mínimo: un flag en memoria. Cuando la sesión se cierra con <code>quit</code>, ejecuta <code>ctl stop</code> para no dejar música huérfana. <strong>No</strong> hay claves de configuración, ni atajo por defecto, ni control de volumen del lado de Pi: eso vive en el reproductor.</p>
+<h2>Qué necesita tu máquina</h2>
+<p>Acá está la parte que el tour no cuenta. Verificado en esta máquina:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Estado acá</th>
+<th>Por qué importa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Salida de audio vía PortAudio (<code>sounddevice</code>)</td>
+<td><strong>No hay <code>libportaudio*</code> en el sistema</strong></td>
+<td>El reproductor abre el dispositivo por PortAudio. Los wheels de <code>sounddevice</code> suelen traer PortAudio adentro, así que puede andar igual; no lo confirmé</td>
+</tr>
+<tr>
+<td>Servidor de audio</td>
+<td>Sí: PipeWire activo (<code>pw-play</code> presente)</td>
+<td>Sin servidor de audio no hay salida, por más que el reproductor arranque</td>
+</tr>
+<tr>
+<td><code>uv</code> / <code>uvx</code></td>
+<td>Sí: <code>~/.local/bin/uv</code> y <code>uvx</code></td>
+<td>Es el camino de arranque cuando el reproductor no está instalado</td>
+</tr>
+<tr>
+<td><code>gentle-stream</code></td>
+<td><strong>No instalado</strong></td>
+<td>El primer <code>/gentle:music</code> lo baja por uvx, o usa el incluido si la instalación es gestionada</td>
+</tr>
+<tr>
+<td>FluidSynth + soundfont (opcional)</td>
+<td>No instalado</td>
+<td>Sólo para instrumentos muestreados (FluidR3_GM). Sin eso, síntesis</td>
+</tr>
+<tr>
+<td>Terminal interactiva</td>
+<td>Sí, en la TUI</td>
+<td>En subagentes el comando no se registra (<code>isChildSession</code>), sin UI no hace nada, y en Windows no está soportado</td>
+</tr>
+</tbody></table></div>
+<p>Traducción práctica: <strong>no es una función que ya tenés, es una que se instala la primera vez</strong>. Y el costo no es el comando, es la descarga.</p>
+<h2>La app GPUI lo tiene más completo</h2>
+<p>En el binario 0.1.35 la música aparece como función disponible, no como &quot;próximamente&quot;. El botón ♪ en la barra de título, el panel <code>Music</code> con:</p>
+<pre><code class="language-text">music.subtitle          &quot;Composed live by gentle-stream&quot;
+music.mood.hint         &quot;Any language; Gentle Shell&#39;s model reads it.&quot;
+music.mood.placeholder  &quot;Describe a mood…&quot;
+music.next_tip          &quot;Next piece, same mood&quot;
+music.volume_label      &quot;Music volume&quot;
+music.job.composing.prefix  &quot;Composing&quot;
+settings.integrations.music.ready      &quot;Ready: ♪ is in the title bar&quot;
+settings.integrations.music.too_old    &quot;Found, but too old for the app (no ctl --json)…&quot;
+</code></pre>
+<p>Dos cosas que dicen más que el texto del tour:</p>
+<ul>
+<li><strong>&quot;Composed live&quot;</strong> confirma que no hay pistas de fondo, hay composición en el momento.</li>
+<li><strong><code>too_old</code></strong> existe porque la app habla con el reproductor por <code>ctl --json</code>: si tenés un <code>gentle-stream</code> viejo, la app lo detecta y te avisa. Es un detalle de ingeniería honesto, y también un modo de falla que conviene conocer.</li>
+</ul>
+<p>La app tampoco reproduce audio: orquesta al mismo reproductor. La diferencia es que te da la interfaz que en la TUI es un comando con argumentos.</p>
+<h2>La cuarta imprecisión del tour</h2>
+<p>Ya van cuatro pasos donde el texto del tour y lo que hay no coinciden:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>El tour dice</th>
+<th>La realidad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td><code>alt+k</code></td>
+<td><code>ctrl+alt+k</code> en Linux</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>alt+a</code></td>
+<td><code>Ctrl+Shift+A</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Voice, como función disponible</td>
+<td>marcada como próximamente (<code>session.soon.voice</code>)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>&quot;Background music&quot;</td>
+<td>música compuesta en vivo por un reproductor externo que hay que instalar</td>
+</tr>
+</tbody></table></div>
+<p>La de este paso no es un atajo mal traducido ni una función fantasma: es una <strong>imprecisión de costo</strong>. &quot;Background music&quot; suena a algo que viene puesto. En realidad hay una descarga de ~150 MB, un runtime de Python y una dependencia de audio que puede faltar.</p>
+<h2>El detalle que explica los números</h2>
+<p>El tour filtra sus pasos según lo que exista en la sesión:</p>
+<pre><code class="language-text">lib/gentle-guide.ts:69-71  step.requires &amp;&amp; !available.has(step.requires) → se omite
+</code></pre>
+<p>El conjunto de disponibles sale de los comandos y herramientas registrados. El paso de música tiene <code>requires: &quot;gentle:music&quot;</code>, así que:</p>
+<ul>
+<li>En una <strong>sesión hija</strong> (un subagente), el comando no se registra y el paso desaparece.</li>
+<li>En una instalación sin el paquete de música, también.</li>
+<li>Resultado: el tour puede tener menos de 18 pasos, y <strong>&quot;paso 12&quot; no es el mismo paso en todas las máquinas</strong>.</li>
+</ul>
+<p>Si en algún momento contás 17 pasos, no se rompió nada: se filtró uno.</p>
+<h2>Para seguir</h2>
+<ul>
+<li>El tema visual y de preferencias es el paso siguiente: <code>Customize</code> (paso 13).</li>
+<li>Si el reproductor no arranca, el orden de diagnóstico es: ¿existe la salida de audio? ¿está PipeWire? ¿<code>uvx</code> funciona? ¿la versión de <code>gentle-stream</code> es lo bastante nueva?</li>
+<li>Si la app dice <code>too_old</code>, actualizá el reproductor antes de tocar la app.</li>
+</ul>
+<hr>
+<p>Anterior: <a href="paso-11-voice.html"><code>paso-11-voice.md</code></a> · Siguiente: <code>paso-13-customize.md</code></p>
+
+  </main>
+</body>
+</html>

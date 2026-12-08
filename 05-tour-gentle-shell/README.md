@@ -2,7 +2,7 @@
 
 El recorrido guiado de la app de escritorio, paso por paso, más los dos capítulos que salieron de ahí.
 
-El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los primeros once: el marco, cómo le hablás al agente y cómo trabaja por dentro.
+El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los primeros doce: el marco, cómo le hablás al agente, cómo trabaja por dentro y qué agrega el escritorio.
 
 ## Los pasos
 
@@ -19,6 +19,7 @@ El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los 
 | 9 | `paso-09-changes.md` | Todo lo sin commitear, incluidos los worktrees de subagentes |
 | 10 | `paso-10-design-canvas.md` | Artboards HTML en un canvas local, comentarios y handoff |
 | 11 | `paso-11-voice.md` | Dictado local con push-to-talk |
+| 12 | `paso-12-music.md` | Música compuesta en vivo por `gentle-stream` y controlada desde el prompt |
 
 ## Los capítulos
 
@@ -31,7 +32,7 @@ Conservan el nombre original para que cualquier nota o enlace que ya apunte a `0
 
 ## Cómo leer esta carpeta
 
-Si es tu primera vez con la app: `paso-01` a `paso-11` en orden. Son cortos.
+Si es tu primera vez con la app: `paso-01` a `paso-12` en orden. Son cortos.
 
 Si querés el detalle técnico de la delegación: `09-subagentes.md`.
 Si querés instalar o configurar la app: `08-gentle-shell-desktop.md`.
@@ -42,14 +43,17 @@ Dos datos de esta carpeta salieron de inspeccionar el binario, no de la document
 
 - El atajo de la paleta en Linux es `ctrl+alt+k`. El texto del tour dice `alt+k`, que es una abreviación.
 - `ctrl+k` está ocupado por otra acción, y por eso la paleta no usa la combinación obvia.
+- La música no trae pistas: el paquete no tiene audio de fondo, y el reproductor `gentle-stream` compone en vivo. Sin `libportaudio` en el sistema, la salida depende de lo que traiga el wheel de `sounddevice`.
 
 En cambio `alt+a` para el panel de subagentes aparece solo en el texto del tour y **no fue verificado contra la tabla de keymaps**. Se comprueba en `Customize → Keymaps`.
 
 ## Pendiente
 
-Los pasos 12 a 18 del tour todavía no están documentados:
+Los pasos 13 a 18 del tour todavía no están documentados:
 
 ```text
-12 music · 13 customize · 14 permissions
+13 customize · 14 permissions
 15 memory · 16 usage · 17 diagnostics · 18 end
 ```
+
+Ojo con la numeración: el tour omite los pasos cuyo comando o herramienta no existe en la sesión (`gentle-guide.ts:69-71`). En una sesión hija, por ejemplo, el paso de música desaparece y el tour queda más corto. El número depende de la máquina.
