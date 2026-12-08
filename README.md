@@ -18,8 +18,21 @@ Si es tu primera vez acá, **no leas el resto de este archivo**: abrí `04-guia/
 | 05 | `04-guia/05-engram.md` | Memoria persistente y proyectos |
 | 06 | `04-guia/06-opencode.md` | Cómo usar el stack en OpenCode: agentes, comandos y review |
 | 07 | `04-guia/07-cursor.md` | Cómo usar el mismo stack en Cursor: regla, skills y subagentes |
-| 08 | `04-guia/08-gentle-shell-desktop.md` | La app de escritorio GPUI: arquitectura, instalación en Linux y acceso remoto |
-| 09 | `04-guia/09-subagentes.md` | El mapa de la delegación: roles, cuándo se dispara, qué puede tocar cada uno |
+
+El tour de la app de escritorio vive en su propia carpeta: `05-tour-gentle-shell/`. Ahí están los pasos del recorrido guiado y los dos capítulos de la app y de subagentes.
+
+## Capítulos del tour de Gentle Shell
+
+| # | Archivo | Qué resuelve |
+|---|---|---|
+| 1 | `05-tour-gentle-shell/paso-01-welcome.md` | El marco: qué es un harness |
+| 2 | `05-tour-gentle-shell/paso-02-el-prompt.md` | Cómo pedir trabajo; `Esc` como límite |
+| 3 | `05-tour-gentle-shell/paso-03-paleta-de-comandos.md` | La paleta y su atajo real en Linux |
+| 4 | `05-tour-gentle-shell/paso-04-keymaps.md` | Reasignar atajos |
+| 5 | `05-tour-gentle-shell/paso-05-modelos-y-perfiles.md` | Modelos por rol y profiles |
+| 6 | `05-tour-gentle-shell/paso-06-subagentes.md` | Delegación: cuándo y con qué límites |
+| — | `05-tour-gentle-shell/08-gentle-shell-desktop.md` | La app GPUI: arquitectura, instalación, acceso remoto |
+| — | `05-tour-gentle-shell/09-subagentes.md` | El mapa completo de la delegación |
 
 ## Carpetas
 
@@ -29,6 +42,7 @@ Si es tu primera vez acá, **no leas el resto de este archivo**: abrí `04-guia/
 | `02-plantillas/` | Plantillas reutilizables: documento de feature ODD, AGENTS.md |
 | `03-proyectos/` | Cada experimento en su propia carpeta |
 | `04-guia/` | La documentación desde cero: mapa mental, glosario, ruta de estudio y uso por entorno |
+| `05-tour-gentle-shell/` | El tour de la app: los pasos guiados, la app GPUI y el mapa de subagentes |
 
 ## Comandos del día a día
 

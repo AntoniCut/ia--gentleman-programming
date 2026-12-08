@@ -2,7 +2,7 @@
 
 Este capítulo es el mapa de la delegación. Responde tres preguntas que suelen quedar mezcladas: **qué es** un subagente, **cuándo** se dispara uno, y **qué puede tocar** mientras corre.
 
-Si todavía no leíste `03-como-funciona-el-agente.md`, empezá por ahí: ese capítulo cuenta los dos niveles (primario y subagentes); este muestra el flujo entre ellos.
+Si todavía no leíste `../04-guia/03-como-funciona-el-agente.md`, empezá por ahí: ese capítulo cuenta los dos niveles (primario y subagentes); este muestra el flujo entre ellos.
 
 ## El mapa
 
@@ -98,6 +98,6 @@ Aparecen en pantalla a medida que trabajan y podés abrirlos para leer qué est�
 
 ## Para seguir
 
-- El qué hacen los subagentes en cada paso del método: `04-odd.md`
-- El detalle por entorno: `06-opencode.md` y `07-cursor.md`
+- El qué hacen los subagentes en cada paso del método: `../04-guia/04-odd.md`
+- El detalle por entorno: `../04-guia/06-opencode.md` y `../04-guia/07-cursor.md`
 - La app de escritorio: `08-gentle-shell-desktop.md`
