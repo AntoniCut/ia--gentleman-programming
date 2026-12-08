@@ -258,6 +258,21 @@ function rewriteInternalLinks(html, sourceBasenames) {
   });
 }
 
+// Convierte `<code>x.md</code>` en un enlace a `x.html` cuando `x.md` es un
+// capítulo de esta misma carpeta. No toca el interior de los bloques <pre>.
+function linkifyCodeFilenames(html, sourceBasenames) {
+  return html
+    .split(/(<pre[\s\S]*?<\/pre>)/g)
+    .map((part, index) => {
+      if (index % 2 === 1) return part;
+      return part.replace(/<code>([A-Za-z0-9._-]+)\.md<\/code>/g, (whole, base) => {
+        if (!sourceBasenames.has(base)) return whole;
+        return `<a href="${base}.html"><code>${base}.md</code></a>`;
+      });
+    })
+    .join('');
+}
+
 function page({ title, body }) {
   return `<!doctype html>
 <html lang="es-UY">
@@ -306,7 +321,10 @@ async function main() {
     const base = source.slice(0, -3);
     const outputPath = path.join(OUTPUT_DIR, `${base}.html`);
 
-    const rendered = wrapTables(rewriteInternalLinks(marked.parse(markdown), sourceBasenames));
+    const rendered = linkifyCodeFilenames(
+      wrapTables(rewriteInternalLinks(marked.parse(markdown), sourceBasenames)),
+      sourceBasenames,
+    );
     const html = page({ title: titleOf(rendered, base), body: rendered });
     await writeFile(outputPath, html, 'utf8');
     generated.push(`${base}.html`);

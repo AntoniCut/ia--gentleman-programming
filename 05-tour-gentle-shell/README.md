@@ -2,7 +2,7 @@
 
 El recorrido guiado de la app de escritorio, paso por paso, más los dos capítulos que salieron de ahí.
 
-El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los primeros seis: el marco, cómo le hablás al agente y cómo trabaja por dentro.
+El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los primeros once: el marco, cómo le hablás al agente y cómo trabaja por dentro.
 
 ## Los pasos
 
@@ -18,6 +18,7 @@ El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los 
 | 8 | `paso-08-background-jobs.md` | Comandos largos sin congelar la sesión |
 | 9 | `paso-09-changes.md` | Todo lo sin commitear, incluidos los worktrees de subagentes |
 | 10 | `paso-10-design-canvas.md` | Artboards HTML en un canvas local, comentarios y handoff |
+| 11 | `paso-11-voice.md` | Dictado local con push-to-talk |
 
 ## Los capítulos
 
@@ -30,7 +31,7 @@ Conservan el nombre original para que cualquier nota o enlace que ya apunte a `0
 
 ## Cómo leer esta carpeta
 
-Si es tu primera vez con la app: `paso-01` a `paso-06` en orden. Son cortos.
+Si es tu primera vez con la app: `paso-01` a `paso-11` en orden. Son cortos.
 
 Si querés el detalle técnico de la delegación: `09-subagentes.md`.
 Si querés instalar o configurar la app: `08-gentle-shell-desktop.md`.
@@ -46,9 +47,9 @@ En cambio `alt+a` para el panel de subagentes aparece solo en el texto del tour 
 
 ## Pendiente
 
-Los pasos 11 a 18 del tour todavía no están documentados:
+Los pasos 12 a 18 del tour todavía no están documentados:
 
 ```text
-11 voice · 12 music · 13 customize · 14 permissions
+12 music · 13 customize · 14 permissions
 15 memory · 16 usage · 17 diagnostics · 18 end
 ```
