@@ -1,6 +1,7 @@
 # Inventario del stack Gentle
 
 Verificado el 2026-11-10 con `gentle-ai doctor` en esta carpeta.
+Actualizado el 2026-12-08 con `gentle-shell --version --json`, `gentle-shell setup --check` y chequeos de entorno.
 
 **Estado global:** `8 passed, 0 failed, 0 warnings` — healthy.
 
@@ -11,13 +12,14 @@ Verificado el 2026-11-10 con `gentle-ai doctor` en esta carpeta.
 | gentle-ai | 4.4.0 — `~/.local/bin/gentle-ai` | CLI que configura y sincroniza los agentes |
 | OpenCode | `~/.opencode/bin/opencode` | Runtime del agente (entorno principal) |
 | Cursor | 3.27.22 — `/usr/bin/cursor` | Editor con Agent (segundo entorno) |
+| Gentle Shell | 5.1.0 — `~/.local/share/pnpm/bin/gentle-shell`; home `~/.gentle-shell/agent` | TUI del producto: workspace agéntico (Pi 1.8.0) |
 | Claude Code | `~/.local/bin/claude` | Runtime alternativo |
 | Engram | `~/.local/bin/engram` | Memoria persistente entre sesiones |
 | CodeGraph | `~/.local/bin/codebase-memory-mcp` | Grafo de conocimiento del código |
 | Context7 | MCP | Documentación actualizada de librerías |
 | Playwright | MCP | Automatización de navegador |
 | gga | `~/.local/bin/gga` | Asistente de Git de Gentle |
-| node | v24.13.0 | |
+| node | v24.22.3 | |
 | pnpm | 11.25.0 | |
 | bun | 1.3.14 | |
 | gh | instalado | GitHub CLI |
@@ -54,7 +56,7 @@ Notas de Cursor:
 
 | Componente | Comando | Prioridad |
 |---|---|---|
-| Gentle Shell | `npm i -g gentle-pi` → `gentle-shell` | Alta |
+| Gentle Shell app (GPUI) | Release `gentle-shell-gpui` para Linux x86_64 (ver `04-guia/08-gentle-shell-desktop.md`) | Alta — objetivo |
 | Engram Cloud | `engram cloud` (configurar servidor) | Media |
 | ripgrep, fd, fzf, bat | `sudo apt install ripgrep fd-find fzf bat` | Media |
 | Pi (standalone) | `curl -fsSL https://pi.dev/install.sh \| sh` | Baja — viene con Gentle Shell |
@@ -63,6 +65,8 @@ Notas:
 
 - El paquete de Gentle Shell todavía se llama `gentle-pi`; el producto se renombró a `gentle-shell`.
 - Gentle Shell usa un home propio en `~/.gentle-shell/agent`. No toca `~/.pi` salvo que uses `--link`.
+- `gentle-shell desktop` instala **Herdr** con mods de Gentle Shell. La app del video es **`gentle-shell-gpui`**, un release aparte. No confundirlos.
+- La app GPUI necesita Node ≥ 22.19 (hay v24.22.3), WebKitGTK 4.1 (presente) y Git. Tailscale no está instalado: solo hace falta para acceso remoto.
 - En Debian/Ubuntu el binario de `fd-find` se llama `fdfind`.
 
 ## No hace falta para el flujo del agente
@@ -79,6 +83,8 @@ Capa de editor y terminal que usa Alan. Es ergonomía personal, no requisito:
 ```bash
 gentle-ai doctor
 gentle-ai review mode status
+gentle-shell --version --json
+gentle-shell setup --check
 ls ~/.config/opencode/skills
 ls ~/.config/opencode/commands
 ls ~/.cursor/rules ~/.cursor/skills ~/.cursor/agents

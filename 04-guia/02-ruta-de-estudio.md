@@ -75,11 +75,13 @@ opencode
 
 **Tiempo:** 30 min · **Recién acá**
 
-- [ ] `npm i -g gentle-pi`
+- [ ] `npm install -g gentle-pi --allow-scripts=gentle-pi` (npm 11 bloquea el postinstall si no)
+- [ ] `gentle-shell setup` (una vez)
 - [ ] `gentle-shell` (crea su home aislado en `~/.gentle-shell/agent`)
 - [ ] Recorrer la TUI: barra de estado, árbol de archivos, git graph
 - [ ] Ver `Te muestro la EVOLUCIÓN de Gentle Shell` (2 h — ponelo de fondo, mirá los primeros 40 min)
       https://www.youtube.com/watch?v=KTRoVbZeo3s
+- [ ] Si querés la app de escritorio del video, seguí `08-gentle-shell-desktop.md`. Ojo: `gentle-shell desktop` instala Herdr, no la app GPUI.
 
 **Criterio de salida:** lo usaste para una tarea real, no para pasear por la interfaz.
 

@@ -14,8 +14,9 @@ VOS
      ├─ OpenCode ........ tu entorno principal (cap. 06)
      ├─ Cursor .......... tu segundo entorno (cap. 07)
      ├─ Claude Code ..... también instalado
-     └─ Gentle Shell .... la TUI de Alan
-          └─ Pi ......... harness minimalista sobre el que corre
+     ├─ Gentle Shell .... la TUI de Alan
+     │    └─ Pi ......... harness minimalista sobre el que corre
+     └─ Gentle Shell app (GPUI) ... app nativa; el server corre las sesiones (cap. 08)
 
 Sobre cualquier runtime, gentle-ai instala:
    ├─ persona y reglas .... AGENTS.md / regla de Cursor
@@ -34,11 +35,12 @@ La clave: **gentle-ai es horizontal**. No reemplaza a OpenCode, Cursor ni a Pi; 
 
 ## Por qué te estás haciendo lío (es razonable)
 
-Tres razones concretas, ninguna es culpa tuya:
+Cuatro razones concretas, ninguna es culpa tuya:
 
 1. **Tres cosas distintas comparten el prefijo "Gentle"**: el ecosistema (Gentle AI), el CLI (`gentle-ai`) y el producto (`Gentle Shell`). Suenan igual, hacen cosas distintas.
 2. **Un producto cambió de nombre a mitad de camino**: `gentle-pi` → `gentle-shell`. El repo y el paquete npm siguen con el nombre viejo. Los videos de mayo dicen uno, los de noviembre dicen el otro.
 3. **Los videos no están en orden pedagógico**: el curso de mayo explica conceptos, el stream de esta semana asume que ya los sabés.
+4. **Hay dos "desktop" distintos**: `gentle-shell desktop` instala Herdr con los mods de Gentle Shell; la app del video es `gentle-shell-gpui`, un proyecto aparte. No son lo mismo (cap. 08).
 
 ## Tabla de nombres (la que mata la confusión)
 
@@ -46,9 +48,10 @@ Tres razones concretas, ninguna es culpa tuya:
 |---|---|---|
 | **Gentle AI** | El ecosistema completo / la marca | — |
 | **gentle-ai** | El CLI que instala y sincroniza todo. Lo que corre `doctor`, `review`, `sync` | ✅ instalado, 4.4.0 |
-| **Gentle Shell** | El producto TUI: workspace agéntico. Antes se llamaba "Gentle Pi" | ❌ falta |
-| **gentle-pi** | Nombre viejo del producto Y nombre **actual** del paquete npm/repo | ❌ falta |
-| **Pi** | Harness minimalista (pi.dev). No es un modelo. Es el motor | ❌ falta |
+| **Gentle Shell** | El producto TUI: workspace agéntico. Antes se llamaba "Gentle Pi" | ✅ instalado, 5.1.0 (setup ok) |
+| **Gentle Shell app (GPUI)** | La app de escritorio nativa (Rust + GPUI) con server propio y acceso remoto. La del video | ❌ falta (objetivo) |
+| **gentle-pi** | Nombre viejo del producto Y nombre **actual** del paquete npm/repo | ✅ (paquete de Gentle Shell) |
+| **Pi** | Harness minimalista (pi.dev). No es un modelo. Es el motor | ✅ 1.8.0 (viene con Gentle Shell) |
 | **OpenCode** | Runtime de agente. El entorno principal | ✅ instalado |
 | **Cursor** | Editor con Agent. El segundo entorno | ✅ instalado |
 | **ODD** | Organic-Driven Development: la metodología de trabajo | ✅ activa por defecto |
@@ -85,6 +88,8 @@ Tenés el stack instalado en OpenCode y en Cursor. No son dos stacks: es el mism
 | MCP | `~/.config/opencode/opencode.json` | `~/.cursor/mcp.json` |
 
 El detalle práctico de cada uno está en `06-opencode.md` y `07-cursor.md`. La regla para convivir: un agente por sesión, misma raíz de repo y la memoria de Engram como puente.
+
+Gentle Shell no es una tercera puerta del mismo stack: es otro producto/runtime, con su propio home (`~/.gentle-shell/agent`). Convive con OpenCode y Cursor, y el puente sigue siendo Engram. La app GPUI es un cliente de ese producto (cap. 08).
 
 ## Qué está pasando cuando usás OpenCode
 

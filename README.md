@@ -18,6 +18,7 @@ Si es tu primera vez acá, **no leas el resto de este archivo**: abrí `04-guia/
 | 05 | `04-guia/05-engram.md` | Memoria persistente y proyectos |
 | 06 | `04-guia/06-opencode.md` | Cómo usar el stack en OpenCode: agentes, comandos y review |
 | 07 | `04-guia/07-cursor.md` | Cómo usar el mismo stack en Cursor: regla, skills y subagentes |
+| 08 | `04-guia/08-gentle-shell-desktop.md` | La app de escritorio GPUI: arquitectura, instalación en Linux y acceso remoto |
 
 ## Carpetas
 
@@ -33,6 +34,7 @@ Si es tu primera vez acá, **no leas el resto de este archivo**: abrí `04-guia/
 ```bash
 opencode                          # OpenCode con gentle-orchestrator
 cursor .                          # Cursor; la regla gentle-ai se aplica sola
+gentle-shell                      # TUI de Gentle Shell (home aislado)
 gentle-ai doctor                  # chequeo de salud del stack
 gentle-ai review mode status      # estado del review por candidate
 gentle-ai review start --focus risk
