@@ -72,4 +72,4 @@ Como con los atajos anteriores: si `ctrl+shift+j` no responde, la fuente de verd
 
 ---
 
-Anterior: `paso-07-task-list.md` · Siguiente: paso 9 — Changes (pendiente de documentar)
+Anterior: `paso-07-task-list.md` · Siguiente: `paso-09-changes.md`

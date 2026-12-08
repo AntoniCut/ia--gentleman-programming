@@ -33,6 +33,7 @@ El tour de la app de escritorio vive en su propia carpeta: `05-tour-gentle-shell
 | 6 | `05-tour-gentle-shell/paso-06-subagentes.md` | Delegación: cuándo y con qué límites |
 | 7 | `05-tour-gentle-shell/paso-07-task-list.md` | Lista de tareas y documento de feature |
 | 8 | `05-tour-gentle-shell/paso-08-background-jobs.md` | Comandos largos sin congelar la sesión |
+| 9 | `05-tour-gentle-shell/paso-09-changes.md` | Cambios sin commitear y worktrees de subagentes |
 | — | `05-tour-gentle-shell/08-gentle-shell-desktop.md` | La app GPUI: arquitectura, instalación, acceso remoto |
 | — | `05-tour-gentle-shell/09-subagentes.md` | El mapa completo de la delegación |
 
