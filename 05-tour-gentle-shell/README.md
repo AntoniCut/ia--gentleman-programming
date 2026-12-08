@@ -17,6 +17,7 @@ El tour se abre con `/gentle:guide` y tiene 18 pasos. Estos archivos cubren los 
 | 7 | `paso-07-task-list.md` | La lista visible, el documento de feature y sus reglas |
 | 8 | `paso-08-background-jobs.md` | Comandos largos sin congelar la sesión |
 | 9 | `paso-09-changes.md` | Todo lo sin commitear, incluidos los worktrees de subagentes |
+| 10 | `paso-10-design-canvas.md` | Artboards HTML en un canvas local, comentarios y handoff |
 
 ## Los capítulos
 
@@ -45,9 +46,9 @@ En cambio `alt+a` para el panel de subagentes aparece solo en el texto del tour 
 
 ## Pendiente
 
-Los pasos 10 a 18 del tour todavía no están documentados:
+Los pasos 11 a 18 del tour todavía no están documentados:
 
 ```text
-10 design · 11 voice · 12 music
-13 customize · 14 permissions · 15 memory · 16 usage · 17 diagnostics · 18 end
+11 voice · 12 music · 13 customize · 14 permissions
+15 memory · 16 usage · 17 diagnostics · 18 end
 ```
