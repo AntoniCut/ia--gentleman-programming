@@ -19,6 +19,7 @@ Si es tu primera vez acá, **no leas el resto de este archivo**: abrí `04-guia/
 | 06 | `04-guia/06-opencode.md` | Cómo usar el stack en OpenCode: agentes, comandos y review |
 | 07 | `04-guia/07-cursor.md` | Cómo usar el mismo stack en Cursor: regla, skills y subagentes |
 | 08 | `04-guia/08-gentle-shell-desktop.md` | La app de escritorio GPUI: arquitectura, instalación en Linux y acceso remoto |
+| 09 | `04-guia/09-subagentes.md` | El mapa de la delegación: roles, cuándo se dispara, qué puede tocar cada uno |
 
 ## Carpetas
 
