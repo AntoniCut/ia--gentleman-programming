@@ -37,6 +37,7 @@ El tour de la app de escritorio vive en su propia carpeta: `05-tour-gentle-shell
 | 10 | `05-tour-gentle-shell/paso-10-design-canvas.md` | Artboards HTML, comentarios y handoff |
 | 11 | `05-tour-gentle-shell/paso-11-voice.md` | Dictado local con push-to-talk |
 | 12 | `05-tour-gentle-shell/paso-12-music.md` | Música compuesta en vivo y controlada desde el prompt |
+| 13 | `05-tour-gentle-shell/paso-13-customize.md` | Personalización: temas, layout, banner, tarjetas, animaciones, audio, Vim e historial |
 | — | `05-tour-gentle-shell/08-gentle-shell-desktop.md` | La app GPUI: arquitectura, instalación, acceso remoto |
 | — | `05-tour-gentle-shell/09-subagentes.md` | El mapa completo de la delegación |
 

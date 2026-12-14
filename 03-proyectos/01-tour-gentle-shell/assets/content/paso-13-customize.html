@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <title>Paso 13 — Customize</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #131f32;
+      --code-bg: #0e1729;
+      --ink: #f4f7fb;
+      --muted: #b4c1d1;
+      --line: #40516a;
+      --mint: #5eead4;
+      --amber: #f0b429;
+      --focus: #ffdc5e;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 12% 0%, #17344a 0, transparent 34rem), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--mint); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px clamp(16px, 5vw, 40px);
+      background: rgba(11, 18, 32, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+    .topbar .back {
+      color: var(--mint);
+      text-decoration: none;
+      padding: 4px 8px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    .topbar .back:hover { border-color: var(--line); background: var(--surface); }
+
+    .prose {
+      width: 100%;
+      max-width: 72ch;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 5vw, 32px) 72px;
+      overflow-wrap: break-word;
+    }
+
+    .prose h1, .prose h2, .prose h3 {
+      line-height: 1.25;
+      margin: 2em 0 0.6em;
+      text-wrap: balance;
+    }
+    .prose h1 {
+      margin-top: 0.2em;
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      letter-spacing: -0.015em;
+      padding-bottom: 0.35em;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+      color: var(--mint);
+      letter-spacing: -0.01em;
+    }
+    .prose h3 {
+      font-size: 0.98rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .prose p { margin: 0 0 1.1em; }
+    .prose strong { color: #ffffff; font-weight: 650; }
+    .prose em { color: var(--muted); }
+
+    .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+    .prose li { margin: 0.35em 0; }
+    .prose li > ul, .prose li > ol { margin: 0.35em 0 0.35em; }
+
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--mint);
+      white-space: nowrap;
+    }
+    .prose pre {
+      margin: 0 0 1.35em;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .prose pre code {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 0.86em;
+      white-space: pre;
+    }
+
+    .prose .table-wrap {
+      margin: 0 0 1.5em;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .prose th, .prose td {
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .prose th {
+      background: var(--surface);
+      color: var(--mint);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .prose tr:last-child td { border-bottom: 0; }
+    .prose td code, .prose th code { white-space: normal; }
+
+    .prose blockquote {
+      margin: 0 0 1.6em;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 10px 10px 0;
+      color: var(--muted);
+    }
+    .prose blockquote p:last-child { margin-bottom: 0; }
+    .prose blockquote strong { color: var(--amber); }
+
+    .prose hr {
+      margin: 2.4em 0;
+      border: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .prose img { max-width: 100%; height: auto; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .prose th, .prose td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../../index.html">← Volver al índice del tour</a>
+  </header>
+  <main class="prose">
+<h1>Paso 13 — Customize</h1>
+<blockquote>
+<p><strong>Lo que dice el tour</strong></p>
+<p>Themes, layout, banner, cards, animations, audio notifications, Vim editing and prompt history, previewed before they apply.
+Try: <code>/gentle:customize</code></p>
+</blockquote>
+<h2>Qué promete</h2>
+<p>Es la lista más larga de todo el tour: ocho áreas de personalización en una línea.</p>
+<ul>
+<li><strong>Qué se puede cambiar</strong>: temas, layout, banner, tarjetas, animaciones, notificaciones de audio, edición Vim e historial de prompts.</li>
+<li><strong>Cómo</strong>: &quot;previewed before they apply&quot; — ves el efecto antes de que rija.</li>
+</ul>
+<p>Las dos partes son verificables por separado, y la segunda es la que tiene matices.</p>
+<h2>Qué hay realmente</h2>
+<p>El comando existe y tiene una descripción más larga que la del tour:</p>
+<pre><code class="language-text">extensions/gentle-shell.ts:3303  pi.registerCommand(&quot;gentle:customize&quot;, {
+  description: &quot;Configure appearance, task summary publishing, TPS usage notification,
+    audio notifications, Vim editing, RDD, session permissions and global Auto/YOLO
+    defaults, and prompt history capture.&quot; })
+</code></pre>
+<p>O sea: además de las ocho áreas del tour, también configura publicación de resúmenes de tareas, aviso de TPS (tokens por segundo), RDD, permisos de sesión y defaults globales de Auto/YOLO.</p>
+<p><strong>Dónde corre</strong>: sólo en la TUI interactiva (<code>ctx.mode === &quot;tui&quot; &amp;&amp; ctx.hasUI</code>). Sin UI avisa <code>&quot;Customization requires an interactive terminal.&quot;</code>. En una sesión hija (subagente) el comando no se registra, y con eso el paso 13 también desaparece del tour.</p>
+<p>El panel tiene doce categorías (<code>lib/visual-customize-view.ts:98</code>):</p>
+<pre><code class="language-text">Animations · Banner · Themes · Editor · History · Notifications
+Layout · Cards · Sections · Keymaps · Profiles · Reset
+</code></pre>
+<p>La interacción es una línea por opción: <code>●</code> marca lo actual, <code>›</code> lo resaltado, y <code>←/→</code> cambia. El pie indica si <code>←/→</code> aplica en vivo o previsualiza primero.</p>
+<h2>Los ocho ítems del tour, uno por uno</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ítem</th>
+<th>Dónde vive</th>
+<th>Qué hace</th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Themes</strong></td>
+<td>TUI: <code>Theme: &lt;nombre&gt;</code> vía la API de temas de Pi; Enter aplica. App: Appearance → Theme</td>
+<td>Si la API no está, la fila dice <code>Themes unavailable; use Pi /settings</code></td>
+<td>Real en los dos lados</td>
+</tr>
+<tr>
+<td><strong>Layout</strong></td>
+<td>TUI: <code>Task summary</code>, <code>Preset</code>, <code>Status placement</code>, <code>Header placement</code>, <code>Density</code>, <code>Surface</code> (<code>visual-customization.json</code>). App: Appearance → Workspace layout</td>
+<td>Presets con preview que se actualiza al cambiar</td>
+<td>Real</td>
+</tr>
+<tr>
+<td><strong>Banner</strong></td>
+<td>Sólo TUI: <code>Banner rose logo: on|off</code>, <code>Banner color: pink|cyan|yellow|green</code> (<code>banner.json</code>)</td>
+<td><code>explicitChoice</code>: requiere Enter y <strong>aplica en el próximo arranque</strong></td>
+<td>Real, pero no tiene equivalente en la app</td>
+</tr>
+<tr>
+<td><strong>Cards</strong></td>
+<td>TUI: <code>Card style</code>, <code>Card content</code> (<code>card-style.json</code>, <code>card-content.json</code>). App: task list y composer</td>
+<td>Cambia cómo se ven las tarjetas de tareas y contenido</td>
+<td>Real</td>
+</tr>
+<tr>
+<td><strong>Animations</strong></td>
+<td><code>quality | performance | potato</code> (<code>animations.json</code>, default <code>quality</code>). App: <code>animateWhenUnfocused</code>, <code>composerParticles</code></td>
+<td>Tres niveles, incluido <code>potato</code> explícito para máquinas lentas</td>
+<td>Real</td>
+</tr>
+<tr>
+<td><strong>Audio notifications</strong></td>
+<td><code>Audio notifications: on|off</code>, <code>Audio: muted|unmuted</code>, grupos <code>Success</code>/<code>Error</code>/<code>Attention</code>, <code>Advanced</code> (<code>notifications.json</code>)</td>
+<td>Apagado por defecto. En Linux necesita PulseAudio/PipeWire-Pulse o cae a <code>paplay</code>/<code>pw-play</code>/<code>aplay</code></td>
+<td>Real, con backend</td>
+</tr>
+<tr>
+<td><strong>Vim editing</strong></td>
+<td><code>Vim: enable|disable</code> (<code>vim.json</code>). App: <code>settings.keyboard.vim_keys</code> / <code>vimKeys</code></td>
+<td>Preferencia global; los editores que no soportan Vim siguen con edición normal</td>
+<td>Real</td>
+</tr>
+<tr>
+<td><strong>Prompt history</strong></td>
+<td>Sólo TUI: <code>Prompt history capture: enable|disable</code> (<code>history-capture.json</code>)</td>
+<td><strong>Apagado por defecto</strong>; aplica al próximo prompt y acepta override por variable de entorno</td>
+<td>Real, pero no tiene equivalente en la app</td>
+</tr>
+</tbody></table></div>
+<p>Dos de los ocho (banner e historial de prompts) <strong>son sólo de la terminal</strong>. La app tiene su propia Appearance, Keyboard y Notifications, pero no esos dos.</p>
+<h2>&quot;Previewed before they apply&quot;: verdad a medias</h2>
+<p>El preview es real y es de sólo lectura: un bloque que describe la opción resaltada y nunca la aplica (<code>visual-customize-view.ts:110-111</code>). Pero si <code>←/→</code> la aplica o la previsualiza depende de la fila:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aplican después de confirmar (<code>applyOnMove: false</code>)</th>
+<th>Aplican al mover <code>←/→</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Themes, Banner, Vim, History, Audio, Permisos, Secciones</td>
+<td>Layout, Cards, Animaciones, Presets, Surface, Density</td>
+</tr>
+</tbody></table></div>
+<p>La regla está en el código: <code>visual-customize-view.ts:565</code> y <code>gentle-shell.ts:3515</code>. Traducción: <strong>lo que se ve mal en el preview no se aplica; lo que se aplica al mover ya rige</strong>, y no hay un &quot;cancelar&quot; global. Para volver atrás están <code>Reset</code> (escribe los defaults de visual, banner y animaciones) o el archivo de preferencia de ese tema.</p>
+<p>Es una imprecisión más leve que las anteriores del tour, pero es la misma familia: una frase que suena a garantía uniforme y en realidad depende de la opción.</p>
+<h2>Dónde viven las preferencias</h2>
+<p>Ésta es la parte que más confunde en la práctica, porque <strong>terminal y app guardan cosas distintas en lugares distintos</strong>:</p>
+<p><strong>Terminal (gentle-pi)</strong> — un archivo por tema, dentro de su config home:</p>
+<pre><code class="language-text">animations.json          banner.json           vim.json
+history-capture.json     notifications.json    tps.json
+visual-customization.json  card-style.json     card-content.json
+visual-profiles.json
+</code></pre>
+<p>En una instalación gestionada como la tuya, el config home es <code>~/.gentle-shell/agent/config/gentle-ai/</code>; fuera de ese modo es <code>~/.pi/gentle-ai</code>, y se puede mover con <code>GENTLE_PI_CONFIG_HOME</code>. En tu máquina <strong>hoy no existe ninguno de esos archivos</strong>: no personalizaste nada todavía, así que todo corre con los defaults.</p>
+<p><strong>App (GPUI)</strong> — <code>~/.local/share/gentle-shell-gpui/settings.json</code>, con sus propios temas en <code>themes/</code> (<code>GUIDE.md</code> y veinte ejemplos en <code>themes/examples/</code>: aurora, koi-pond, petals, rosefall, snow-cabin, star-voyage…).</p>
+<p><strong>Lo único compartido</strong> es <code>notifications.json</code>. El binario lo dice con todas las letras:</p>
+<pre><code class="language-text">&quot;settings.notifications.note&quot;: &quot;Same file as /gentle:customize in the terminal.
+  Gentle Shell plays nothing for app tabs (RPC), so the app plays the same tones
+  itself; other events (failures, subagents) keep their terminal settings.&quot;
+</code></pre>
+<p><strong>Cuándo hace falta reiniciar</strong>: el banner, en el próximo arranque. El tema de la app se toma en unos dos segundos. El resto aplica al momento o en el prompt siguiente.</p>
+<h2>Lo que se puede romper</h2>
+<ul>
+<li><strong>Archivos malformados</strong>: fallan seguros (historial apagado, animaciones en <code>quality</code>, contenido de tarjetas mínimo) y la TUI <strong>se niega a sobreescribirlos</strong> hasta que los repares: hay que editar el JSON a mano.</li>
+<li><strong>Tema inválido o inexistente</strong>: <code>setTheme</code> lo rechaza, no queda un estado roto.</li>
+<li><strong>No mezclar temas</strong>: los de la app van en <code>themes/</code> de la app; los de Pi, en la carpeta de temas de Pi. <code>themes/GUIDE.md</code> lo advierte explícitamente.</li>
+<li><strong><code>potato</code> existe por algo</strong>: las animaciones cuestan CPU/GPU. Si algún día notás una máquina lenta, es la primera palanca que mirar.</li>
+<li><strong>Vim es global</strong>: activarlo cambia la edición de todos los editores que lo soportan, no sólo la del editor activo.</li>
+</ul>
+<h2>La app 0.1.35: Configuration</h2>
+<p>En el binario la entrada es:</p>
+<pre><code class="language-text">session.builtins.gentle_customize   &quot;Open Desktop Configuration&quot;
+</code></pre>
+<p>Sin prefijo <code>soon</code>: <strong>está disponible</strong>. La app la llama Configuration y la organiza así: General, Appearance (Workspace layout, Composer, Task list, Fonts, Theme), Keyboard, Agents, Models, Devices, Integrations, Remote access, Notifications, Updates, Extensions, About. Además de los veinte temas de ejemplo, trae embebidos <code>Gentleman-Cute</code>, <code>Gentleman-Sexy</code>, <code>Gentle</code>, <code>Studio</code>, <code>Studio Light</code>, <code>Clay</code> y <code>Clay Light</code>.</p>
+<p>La app y la terminal son dos paneles para dos configuraciones que se tocan en las notificaciones, y nada más. Si un cambio no aparece donde lo esperás, ésa es la primera pregunta: ¿lo guardaste del lado de la terminal o del lado de la app?</p>
+<h2>Para seguir</h2>
+<ul>
+<li>La categoría <strong>Editor</strong> de este mismo panel ya expone <code>YOLO: ON|OFF · session only</code>, <code>Session permissions: NORMAL|AUTO (beta)|YOLO|SUPER-YOLO</code> y <code>Default permissions</code>. Ese es exactamente el tema del próximo paso: <code>Permissions</code> (paso 14).</li>
+<li>El recorrido entero está en <code>/gentle:guide</code>.</li>
+</ul>
+<hr>
+<p>Anterior: <a href="paso-12-music.html"><code>paso-12-music.md</code></a> · Siguiente: <code>paso-14-permissions.md</code></p>
+
+  </main>
+</body>
+</html>
